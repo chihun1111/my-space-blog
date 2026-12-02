@@ -4,7 +4,7 @@
 
 작성일: 2026-11-26
 
-학교 CTF 대회에서 참가자가 문제를 풀고 답을 낼 사이트를 만들었어요. 참가자 화면과 관리자 페이지를 짜고 서버에 배포하는 것까지 제 몫이었어요. 점수판을 만들다 보니 숫자 하나에 두 가지 뜻이 섞여 있었어요. 여덟 문제를 다 푼 사람이 나중에 두 개만 다시 내면, 방금 맞힌 답은 두 개지만 이미 대회를 완주한 사람이잖아요.
+학교 CTF 대회에서 참가자가 문제를 풀고 답을 낼 사이트를 만들었어요. 참가자 화면과 관리자 페이지를 만들고 서버에 배포했어요. 점수판에서는 이번에 맞힌 개수와 이미 완주했는지를 함께 다뤄야 했어요. 여덟 문제를 다 푼 사람이 나중에 두 개만 다시 내면, 방금 맞힌 답은 두 개지만 이미 대회를 완주한 사람이잖아요.
 
 문제를 풀면 ‘플래그’라는 정답 문자열을 얻어요. 참가자가 여덟 개를 다 모으기 전에도 몇 개나 맞았는지 확인할 수 있게 하고 싶었어요. 그래서 제출할 때마다 그때 낸 답을 채점하고, 여덟 개를 한꺼번에 맞힌 첫 제출은 완주로 따로 남겼어요.
 
@@ -17,18 +17,26 @@
 
 관리자 화면에서도 최근 제출과 첫 완주를 따로 봐요. 같은 플래그를 여러 칸에 써도 맞힌 문제는 하나로 세고요. [제출 처리 코드](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/submissions/final-submit.service.ts)
 
-여덟 개를 맞혔는데 완료 기록만 빠지면 곤란하잖아요. 제출 요약, 문제별 결과, 감사 기록은 한꺼번에 저장하고 만점일 때는 완료 기록과 인증 토큰도 같이 묶었어요. 인증 화면을 두 탭에서 열어도 토큰은 먼저 쓴 한 번만 통해요. 유효 시간은 5분이고, 여덟 문제를 다시 맞히면 새로 발급해요. [인증 토큰 처리 코드](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/submissions/clear-certificate-drizzle.store.ts)
+각각 따로 저장하면 도중에 실패했을 때 제출 결과만 남고 완주 기록이 빠질 수 있어요. 제출 요약, 문제별 결과, 감사 기록을 한 트랜잭션에 묶고, 만점일 때는 완료 기록과 인증 토큰도 같이 저장하도록 했어요.
+
+인증 토큰은 5분 동안 한 번만 쓸 수 있어요. 인증 화면을 두 탭에서 열어도 DB에서 먼저 사용 처리된 요청만 통과해요. 여덟 문제를 다시 맞히면 새 토큰을 발급하고요. [인증 토큰 처리 코드](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/submissions/clear-certificate-drizzle.store.ts)
 
 ## 문제는 같아도 플래그는 사람마다 달라요
 
-같은 문제를 풀어도 참가자마다 플래그가 달라요. 참가자 화면은 Next.js로, API는 NestJS로 만들었어요. 문제 서비스가 플래그를 요청하면 API는 서비스 토큰으로 문제를, 로그인 세션으로 참가자를 확인해요. 여덟 문제는 Docker Compose에서 각각 컨테이너 하나씩을 쓰고 Nginx가 요청을 나눠요. 문제 컨테이너들은 네트워크를 공유하고, 필요한 데이터는 백엔드를 통해 받아요. PostgreSQL과 Redis는 내부 네트워크에 뒀어요. [플래그 조회 코드](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/internal/internal-flag.service.ts) · [Compose 설정 보기](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/infra/docker/docker-compose.yml)
+참가자 화면은 Next.js로, API는 NestJS로 만들었어요. 문제 서비스가 플래그를 요청하면 API는 서비스 토큰으로 문제를, 로그인 세션으로 참가자를 확인해요. 이 둘에 맞는 플래그를 가져오는 구조예요.
+
+여덟 문제는 Docker Compose에서 컨테이너 하나씩을 쓰고, Nginx가 요청을 나눠요. 문제 컨테이너들은 네트워크를 공유하고 필요한 데이터는 백엔드에 요청해요. PostgreSQL과 Redis는 내부 네트워크에 뒀어요. [플래그 조회 코드](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/internal/internal-flag.service.ts) · [Compose 설정 보기](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/infra/docker/docker-compose.yml)
 
 ## 관리자 화면에 뜨는 접속자 수
 
-관리자 화면에는 ‘접속자 수’도 있어요. 로그인한 세션은 PostgreSQL에 남지만, 방금까지 활동한 세션을 셀 때는 Redis 기록을 봐요. 그 값을 못 읽으면 DB 기록을 쓰는데, 둘은 ‘최근’으로 잡는 시간도 달라요. 그래서 숫자를 보낼 때 어디에서 몇 분 동안 센 건지도 함께 보냈어요. [접속 현황 집계 코드](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/presence/online-count.service.ts)
+로그인한 세션은 PostgreSQL에 남겨요. 만료됐거나 로그아웃한 세션을 걸러서 요청한 참가자를 확인해요. 관리자 화면에 보여 주는 접속 현황은 Redis에서 최근에 활동한 세션을 세고, 그 값을 못 읽으면 DB 기록으로 구해요.
+
+여기서 조금 조심해서 읽어야 할 게 있었어요. 세션을 센 값이어서 지금 화면을 보고 있는 사람 수와 딱 맞지는 않고, Redis와 DB는 ‘최근’으로 잡는 시간도 달라요. 그래서 숫자를 보낼 때 어디에서 몇 분 동안 센 값인지 함께 담았어요. [접속 현황 집계 코드](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/presence/online-count.service.ts)
 
 ## 배포한 뒤에 적어 둔 것들
 
-첫 배포 뒤에는 복원한 사이트에 참가자로 로그인해서 플래그를 내는 데까지 운영 문서에 적었어요. 백업을 복원해도 암호화 키가 없으면 데이터를 못 읽고, 기본 Nginx는 HTTP를 받지만 세션 쿠키를 쓰려면 외부 HTTPS 연결과 프록시 설정도 맞아야 하거든요. 리허설은 별도 DB에서 해요. 검사하는 동안 계정이 생기고 힌트 공개 상태나 관리자 권한이 바뀔 수 있어서예요. [운영 문서 보기](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/docs/operations.md)
+첫 배포 뒤에는 사이트를 복원하는 절차를 적었어요. DB를 되돌려 놓은 다음 참가자로 로그인하고 플래그를 제출하는 데까지 확인하도록 했어요. 암호화한 데이터를 읽으려면 DB 백업과 암호화 키가 함께 있어야 하니까요. 기본 Nginx는 HTTP를 받고 세션 쿠키에는 Secure가 붙어 있어서 외부 HTTPS 연결과 프록시 설정도 맞춰야 해요.
+
+검사 중에는 계정이 생기거나 힌트 공개 상태, 관리자 권한이 바뀔 수 있어요. 그래서 운영 문서에는 별도의 리허설 DB에서 확인하도록 적었어요. [운영 문서 보기](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/docs/operations.md)
 
 여기까지가 2026년 11월 16일 커밋 `c042607` 때의 모습이에요. 여러 인스턴스가 메모리 상태를 공유하는 방식과 문제별 네트워크 분리, 비밀번호 재설정, 키 이전 도구는 아직 남아 있었어요. 실제 대회 규모로 접속했을 때 어디까지 버티는지도 따로 확인할 일이었고요.

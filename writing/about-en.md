@@ -6,7 +6,7 @@ I’m a computer science student.
 
 Last updated: 2026-12-02
 
-I first learned C at 42 Gyeongsan. I liked being able to read my own code more easily, and I got interested in algorithms there. These days I build programs with AI and try them on my own server. When one breaks, I like to take a guess at what went wrong and see if the code bears it out.
+I first learned C at 42 Gyeongsan’s Piscine. As I learned about variables, memory and pointers, I enjoyed seeing my code become easier to read. I’m still studying algorithms. When a program I’ve built with AI breaks on my home server, I try to work out why, then follow the code to check my reasoning.
 
 <details>
 <summary>Notes along the way</summary>

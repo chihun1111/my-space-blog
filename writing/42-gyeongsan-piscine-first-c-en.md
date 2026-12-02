@@ -4,12 +4,14 @@ At nineteen I went looking for somewhere to learn programming from the ground up
 
 Published: 2026-12-02
 
-I was nineteen when I went looking for somewhere to learn the basics of programming. It was something I wanted to do once I became an adult. That search led me to 42 Gyeongsan, where I wrote my first lines of C.
+At nineteen, I wanted to learn programming from the basics once I became an adult. Looking for somewhere to start led me to 42 Gyeongsan. I joined the Piscine and studied C for the first time there.
 
-I joined the Piscine, a four-week selection period before the main program. You work through exercises in C and read each other’s code. [42 Gyeongsan’s guide to the Piscine](https://www.42gyeongsan.kr/ko/page.do?mnu_uid=268)
+The Piscine is a four-week selection period before the main program. You work through exercises in C and read each other’s code. [42 Gyeongsan’s guide to the Piscine](https://www.42gyeongsan.kr/ko/page.do?mnu_uid=268)
 
-One of the nicest changes was being able to go back to my own code and make sense of it. I could follow a variable to the point where its value changed, or work out which address a pointer held. As that got easier, I started writing code I could actually read the next time I opened it. Algorithms caught my interest around then. Two solutions could solve the same problem and one would be much easier to follow. I liked figuring out what made the difference. I still do.
+As I learned about variables, memory and pointers, my code gradually became clearer. Following where a value changed or where a pointer led helped me understand how the code ran.
 
-I study computer science at university now, and I use AI to build programs that I run on my home server. When one breaks, I try to come up with an explanation first. Then I follow the code to the spot where I think it went wrong. Sometimes the fix is right there and I can try it again. Sometimes that part is fine and I have to go back and see where my reasoning went off.
+I became interested in algorithms around then too. Learning an approach to a problem and using it in my own code made that code easier to read when I came back to it. I liked being able to see the effect of what I’d learned. I’m still studying algorithms.
+
+I study computer science at university now, and I use AI to build programs that I run on my home server. When one breaks, I try to come up with an explanation first. I follow the code to check my reasoning, fix the cause when I find it, and run it again. If the part I suspected works fine, I try another explanation.
 
 I used to like programming for the writing itself. These days I get just as curious about finding out whether my guess was right.

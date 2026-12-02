@@ -20,11 +20,11 @@ One case could produce several questions and result cards. Splitting those examp
 
 ## One added word changed what the model was saying
 
-When I compared the drafts with the original accounts, small changes stood out. “They spend a lot of time alone” could become “They’re spending more and more time alone.” The second version introduced a change over time that the writer hadn’t described. I also checked for drafts that reversed who had contacted whom, or turned something the writer was considering into a promise already made.
+I read the model’s drafts alongside the original accounts. “They spend a lot of time alone” could become “They’re spending more and more time alone.” The second version introduced a change over time that the writer hadn’t described. I also checked for drafts that reversed who had contacted whom, or turned something the writer was considering into a promise already made.
 
 To help the review model catch those changes, I made pairs of drafts. One followed the source, and the other changed a single fact. A judgment that the draft was wrong wouldn’t tell me where the problem was. The model had to identify the location, what the draft said and what the original account said.
 
-The internal evaluation used 360 drafts with deliberate errors, drawn from 20 fictional cases. Using the same inputs to compare two versions of a 31B model, the number that got all three parts right rose from **4** to **285 out of 360**. Those were results from our internal evaluation of the altered drafts. The candidate still fell short of the overall evaluation criteria, so I kept using the existing model in the app.
+The internal evaluation used 360 drafts with deliberate errors, drawn from 20 fictional cases. I ran the same drafts through both versions of the 31B model. The earlier version correctly identified the error location, the altered detail and the original detail in **4 of 360 drafts**. The revised version did so in **285**. Those were results from our internal evaluation of the altered drafts. The candidate still fell short of the overall evaluation criteria, so I kept using the existing model in the app.
 
 ## Revising the questions and the order of the model requests
 
@@ -38,7 +38,7 @@ I worked on the order of the model requests too. Drafting the next question coul
 
 At one point the model failed to write a usable message, but the screen asked the writer to explain their situation in more detail. Their answers were already there, yet the message made it look as though their explanation was missing something. I changed that path to try drafting again with the answers we had, asking another question only when its answer could change the guidance. If the writer edited an answer while waiting, the result based on the old answer wouldn’t get saved.
 
-On the results screen I put the message in one paragraph, ready to read and copy. Things to try sat beside expressions to avoid, and I kept a card for the person doing the helping to look after themselves too. This was where the opening line I’d been thinking about throughout the data and question work finally appeared.
+On the results screen I put the message in one paragraph, ready to read and copy. Things to try sat beside expressions to avoid, and I kept a card for the person doing the helping to look after themselves too. I wanted the person who had explained their situation to be able to choose an opening line that felt right to them here.
 
 That November, Malssi received the **COSS Council Chair’s Award** at the HOP championship at the Kimdaejung Convention Center in Gwangju.
 
