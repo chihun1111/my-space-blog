@@ -1,7 +1,7 @@
 import { uploadRasterImage } from './images.js';
 import { installImageViewer, installCodeCopy } from './interactions.js';
-import { escapeHTML as e, icon, safeURL, markdown, readTime, dateText, loadContent } from './lib.js';
-import { getLanguage, setLanguage, localizedSite, publishedPosts, startHerePost, postInLanguage, messages } from './i18n.js';
+import { escapeHTML as e, icon, safeURL, articleContent, readTime, dateText, loadContent } from './lib.js';
+import { getLanguage, rememberLanguage, setLanguage, localizedSite, publishedPosts, startHerePost, postInLanguage, localizedIndex, feedFile, messages } from './i18n.js';
 import { renderProfileLinks, renderActivity, renderProjects, renderTimeline } from './profile.js';
 import { localizedCategory, categoryForPost, renderCategoryCards, renderCategoryIndex, renderCategoryPage } from './categories.js';
 
@@ -13,6 +13,9 @@ const theme = () => document.documentElement.dataset.theme;
 const siteCopy = () => localizedSite(content.site, language);
 const editorURL = (hash = '') => `./editor.html?lang=${language}${hash}`;
 const postLink = post => `./posts/${encodeURIComponent(post.slug)}/`;
+const staticSite = document.documentElement.dataset.static === 'true';
+const homeURL = language => localizedIndex('./', language);
+const aboutURL = language => localizedIndex('./about/', language);
 const otherLanguage = language => language === 'ko' ? 'en' : 'ko';
 const hasAbout = site => Boolean(site.role || site.aboutTitle || site.aboutText || site.aboutImage);
 function saveBrowseState() {
@@ -88,6 +91,22 @@ function toggleTheme() {
 }
 function changeLanguage(next, focusControl = true) {
   if (next === language) return;
+  if (staticSite) {
+    const hash = location.hash;
+    let destination = homeURL(next);
+    if (hash === '#about') destination = aboutURL(next);
+    else if (hash === '#categories') destination = localizedIndex('./categories/', next);
+    else if (hash.startsWith('#category/')) {
+      const category = content.categories?.find(item => hash === `#category/${item.slug}`);
+      if (category) destination = localizedIndex(`./categories/${category.slug}/`, next);
+    } else if (hash.startsWith('#post/')) {
+      const match = postInLanguage(content.posts, hash.slice(6), next);
+      destination = match ? postLink(match) : `${destination}?lang=${next}${hash}`;
+    }
+    rememberLanguage(next);
+    location.assign(destination);
+    return;
+  }
   language = setLanguage(next); t = messages[language]; query = ''; visibleCount = 12;
   saveBrowseState();
   renderShell(); route();
@@ -102,7 +121,7 @@ function renderShell() {
   document.querySelector('.skip-link').textContent = t.skip;
   document.querySelector('meta[name="description"]').content = description || `${site.name} — ${t.blog}`;
   const github = safeURL(site.github);
-  const nav = `<a href="#blog" data-nav="blog">${t.blog}</a><a href="#about" data-nav="about">${t.about}</a>${github ? `<a class="nav-github" href="${e(github)}" target="_blank" rel="noopener noreferrer">GitHub ${icon('diagonal')}</a>` : ''}`;
+  const nav = `<a href="#blog" data-nav="blog">${t.blog}</a><a href="${staticSite ? aboutURL(language) : '#about'}" data-nav="about">${t.about}</a>${github ? `<a class="nav-github" href="${e(github)}" target="_blank" rel="noopener noreferrer">GitHub ${icon('diagonal')}</a>` : ''}`;
   const switcher = `<div class="language-switch" data-active="${language}" role="group" aria-label="${t.language}"><button data-language="ko" lang="ko" aria-label="한국어" aria-pressed="${language === 'ko'}">KO</button><button data-language="en" lang="en" aria-label="English" aria-pressed="${language === 'en'}">EN</button></div>`;
   document.querySelector('#header').innerHTML = `<div class="brand-group"><a class="brand" href="#blog" aria-label="${e(site.name)} ${t.home}">${e(site.name)}</a></div><nav aria-label="${t.explore}">${nav}</nav><div class="header-actions">${switcher}<button class="icon-button theme-toggle" aria-label="${theme() === 'dark' ? t.light : t.dark}">${icon(theme() === 'dark' ? 'sun' : 'moon')}</button><button class="icon-button menu-toggle" aria-label="${t.menuOpen}" aria-expanded="false" aria-controls="mobile-nav">${icon('menu')}</button>${localEditor ? `<a class="icon-button editor-avatar" href="${editorURL()}" aria-label="${editorEnabled ? t.write : t.login}">${editorEnabled ? `<span>${e(site.initials)}</span>` : icon('pen')}</a>` : ''}</div><div class="mobile-nav" id="mobile-nav" hidden>${nav}<button class="button mobile-theme">${theme() === 'dark' ? t.light : t.dark}</button></div>`;
   document.querySelectorAll('[data-language]').forEach(button => { button.setAttribute('aria-pressed', String(button.dataset.language === language)); button.onclick = event => changeLanguage(button.dataset.language, event.detail === 0); });
@@ -119,7 +138,7 @@ function renderShell() {
     document.querySelector('.menu-toggle').setAttribute('aria-label', t.menuOpen);
   }));
   const links = [github ? `<a href="${e(github)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : '', site.email ? `<a href="mailto:${e(site.email)}" aria-label="${t.email}">${icon('mail')}</a>` : ''].join('');
-  document.querySelector('#footer').innerHTML = `<div class="footer-bottom"><span>© ${e(site.name)} ${new Date().getFullYear()}</span><nav class="footer-nav" aria-label="${t.explore}">${links}<a href="./rss.xml" type="application/rss+xml">RSS</a><a href="./about/" hreflang="ko">${language === 'en' ? 'About (Korean)' : t.about}</a>${editorEnabled ? `<a href="${editorURL('#settings')}">${t.editSite}</a>` : ''}<a href="#blog" data-back-top>${t.top}</a></nav></div>`;
+  document.querySelector('#footer').innerHTML = `<div class="footer-bottom"><span>© ${e(site.name)} ${new Date().getFullYear()}</span><nav class="footer-nav" aria-label="${t.explore}">${links}<a href="./${feedFile(language)}" type="application/rss+xml">RSS</a><a href="${aboutURL(language)}" hreflang="${language}">${t.about}</a>${editorEnabled ? `<a href="${editorURL('#settings')}">${t.editSite}</a>` : ''}<a href="#blog" data-back-top>${t.top}</a></nav></div>`;
   document.querySelector('[data-back-top]').addEventListener('click', event => { event.preventDefault(); window.scrollTo({ top: 0 }); });
 }
 function updateNav() {
@@ -167,6 +186,7 @@ function blogPage() {
   aboutImage.innerHTML = imageMarkup(site.aboutImage, 'about', t.aboutAlt);
   aboutStrip.hidden = !hasAbout(site) && !editorEnabled;
   aboutStrip.classList.toggle('has-image', !aboutImage.hidden);
+  aboutStrip.querySelector('a.text-link').href = staticSite ? aboutURL(language) : '#about';
   main.querySelector('.about-strip-copy h2').textContent = site.aboutTitle || t.about;
   const role = main.querySelector('[data-about-role]');
   role.hidden = !site.role; role.textContent = site.role;
@@ -205,7 +225,7 @@ function renderResults() {
 function aboutPage() {
   const site = siteCopy();
   const hasImage = Boolean(site.aboutImage) || editorEnabled;
-  main.innerHTML = `<section class="about-page ${hasImage ? 'has-image' : ''}"><div><h1>${e(site.aboutTitle || t.about)}</h1>${site.role ? `<p class="about-role">${e(site.role)}</p>` : ''}${renderProfileLinks(site, language)}<div class="prose">${markdown(site.aboutText)}</div>${editorEnabled ? `<a class="text-link about-edit" href="${editorURL('#settings')}">${t.editAbout}</a>` : ''}</div><div class="about-art" ${hasImage ? '' : 'hidden'}>${imageMarkup(site.aboutImage, 'about', t.aboutAlt)}</div></section>${renderActivity(site, language)}${renderProjects(site, language)}${renderTimeline(site, language)}`;
+  main.innerHTML = `<section class="about-page ${hasImage ? 'has-image' : ''}"><div><h1>${e(site.aboutTitle || t.about)}</h1>${site.role ? `<p class="about-role">${e(site.role)}</p>` : ''}${renderProfileLinks(site, language)}<div class="prose">${articleContent(site.aboutText).html}</div>${editorEnabled ? `<a class="text-link about-edit" href="${editorURL('#settings')}">${t.editAbout}</a>` : ''}</div><div class="about-art" ${hasImage ? '' : 'hidden'}>${imageMarkup(site.aboutImage, 'about', t.aboutAlt)}</div></section>${renderTimeline(site, language)}`;
 }
 function categoryPage(slug) {
   const category = content.categories?.find(item => item.slug === slug);
@@ -252,7 +272,8 @@ function route() {
   const hash = location.hash;
   const site = siteCopy();
   document.querySelector('meta[name="description"]').content = site.heroDescription || `${site.name} — ${t.blog}`;
-  document.title = hash === '#about' ? `${site.aboutTitle || t.about} — ${site.name}` : `${site.name} — ${t.journal}`;
+  const homeTitle = (site.heroTitle || t.journal).replace(/\s+/g, ' ').trim();
+  document.title = hash === '#about' ? `${site.aboutTitle || t.about} — ${site.name}` : `${site.name} — ${homeTitle}`;
   if (hash.startsWith('#post/')) { let slug; try { slug = decodeURIComponent(hash.slice(6)); } catch { slug = ''; } openLegacyArticle(slug); }
   else if (hash === '#about') aboutPage();
   else if (hash === '#categories') {
@@ -283,6 +304,13 @@ window.addEventListener('storage', event => { if (event.key === 'my-space-conten
 window.addEventListener('focus', refreshContent);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshContent(); });
 async function init() {
+  if (staticSite && document.documentElement.lang !== language) {
+    const url = new URL(homeURL(language), location.href);
+    url.search = location.search;
+    url.hash = location.hash;
+    location.replace(url.href);
+    return;
+  }
   document.documentElement.lang = language;
   const loading = main.querySelector('.loading-state'); if (loading) loading.textContent = t.loading;
   try {

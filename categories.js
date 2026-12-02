@@ -1,4 +1,5 @@
 import { escapeHTML as e, dateText, readTime } from './lib.js';
+import { localizedIndex } from './i18n.js';
 
 const labels = {
   ko: {
@@ -37,9 +38,9 @@ const uniqueSlugs = values => {
   });
 };
 const translated = (value, fallback) => typeof value === 'string' && value.trim() ? value : fallback || '';
-const categoryIndexURL = (base, language) => language === 'en' ? `${base}?lang=en#categories` : `${base}categories/`;
-const categoryURL = (slug, base, language) => language === 'en' ? `${base}?lang=en#category/${slug}` : `${base}categories/${slug}/`;
-const groupURL = (category, group, base, language) => `${categoryURL(category.slug, base, language)}${language === 'en' ? '' : `#group-${group.slug}`}`;
+const categoryIndexURL = (base, language) => localizedIndex(`${base}categories/`, language);
+const categoryURL = (slug, base, language) => localizedIndex(`${base}categories/${slug}/`, language);
+const groupURL = (category, group, base, language) => `${categoryURL(category.slug, base, language)}#group-${group.slug}`;
 const groupForPost = (category, post) => uniqueSlugs(category?.groups).find(group => group.slug === post?.group) || null;
 
 export function localizedCategory(category, language = 'ko') {
@@ -62,10 +63,15 @@ export function categoryForPost(categories, post) {
   return uniqueSlugs(categories).find(category => category.slug === post.category) || null;
 }
 
-export function categoryPosts(posts, slug) {
+export function categoryPosts(posts, slug, language = 'ko') {
   if (!validSlug(slug)) return [];
-  return records(posts).filter(post => !post.draft && post.category === slug && validSlug(post.slug))
-    .sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || String(b.date || '').localeCompare(String(a.date || '')));
+  const byStory = new Map();
+  for (const post of records(posts)) {
+    if (post.draft || post.category !== slug || !validSlug(post.slug)) continue;
+    const key = post.translationKey || post.slug;
+    if (!byStory.has(key) || (post.language || 'ko') === language) byStory.set(key, post);
+  }
+  return [...byStory.values()].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)) || String(b.date || '').localeCompare(String(a.date || '')));
 }
 
 export function renderCategoryCards(categories, posts, language = 'ko', { base = './', heading = true } = {}) {
@@ -100,7 +106,7 @@ function renderPostList(posts, language, base) {
 export function renderCategoryPage(category, posts, language = 'ko', { base = '../../' } = {}) {
   const t = copy(language), prefix = safeBase(base, '../../');
   if (!validSlug(category?.slug)) return `<section class="category-page"><h1>${e(t.missing)}</h1><a class="category-return" href="${e(categoryIndexURL(prefix, language))}">${e(t.all)}</a></section>`;
-  const current = localizedCategory(category, language), items = categoryPosts(posts, category.slug), groups = current.groups;
+  const current = localizedCategory(category, language), items = categoryPosts(posts, category.slug, language), groups = current.groups;
   const groupSlugs = new Set(groups.map(group => group.slug));
   const remaining = items.filter(post => !groupSlugs.has(post.group));
   let fallbackSlug = 'other-posts';

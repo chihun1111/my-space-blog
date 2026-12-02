@@ -1,9 +1,10 @@
 import { installCodeCopy, installImageViewer } from './interactions.js';
-import { LANGUAGE_STORAGE_KEY, messages } from './i18n.js';
+import { rememberLanguage, messages } from './i18n.js';
 import { icon } from './lib.js';
 
 const root = document.documentElement;
 const t = messages[root.lang];
+rememberLanguage(root.lang);
 installImageViewer(() => t);
 installCodeCopy();
 
@@ -65,7 +66,7 @@ document.addEventListener('keydown', event => {
 });
 
 document.querySelector('a[data-language]').addEventListener('click', event => {
-  try { localStorage.setItem(LANGUAGE_STORAGE_KEY, event.currentTarget.dataset.language); } catch { /* The link works without storage. */ }
+  rememberLanguage(event.currentTarget.dataset.language);
 });
 
 if (document.referrer) {

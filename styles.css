@@ -280,7 +280,6 @@ button, input, select, textarea { outline-offset: 3px; }
 .profile-section { margin: 26px 0 44px; }
 .profile-section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; margin-bottom: 20px; }
 .profile-section-heading h2 { font-size: 22px; line-height: 1.4; }
-.profile-section-heading > div > p { margin-top: 5px; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .profile-updated { display: flex; flex-wrap: wrap; gap: 3px 8px; color: var(--muted); font-size: 12px; }
 .profile-updated time { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .activity-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; padding: 0; margin: 0; list-style: none; }
@@ -300,7 +299,10 @@ button, input, select, textarea { outline-offset: 3px; }
 .project-role { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .project-detail > p { font-size: 15px; line-height: 1.8; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0; margin: 12px 0 0; list-style: none; color: var(--muted); font-size: 12px; }
-.profile-timeline { margin: 0; padding: 0; list-style: none; }
+.timeline-section > summary { width: fit-content; max-width: 100%; padding: 8px 0; cursor: pointer; }
+.timeline-section > summary h2 { display: inline; font-size: 22px; line-height: 1.4; }
+.timeline-section > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.profile-timeline { margin: 16px 0 0; padding: 0; list-style: none; }
 .profile-timeline > li { display: grid; grid-template-columns: 105px minmax(0,1fr); gap: 26px; padding: 0 0 26px; }
 .profile-timeline > li:last-child { padding-bottom: 0; }
 .timeline-date { padding-top: 2px; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
