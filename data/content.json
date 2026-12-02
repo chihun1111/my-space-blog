@@ -41,28 +41,28 @@
         "activity": [
           {
             "status": "New post",
-            "title": "Learning C at 42 Gyeongsan",
+            "title": "How I got into algorithms while learning C at 42 Gyeongsan’s Piscine",
             "detail": "Working with pointers changed the way I read code. I still use what I learned there when I track down a bug.",
             "postSlug": "42-gyeongsan-piscine-first-c-en",
             "postLanguage": "en"
           },
           {
             "status": "Competition project",
-            "title": "Malssi at the HOP Biohealth AI Challenge",
+            "title": "Building Malssi with Team Ssiat for the HOP Biohealth AI Challenge",
             "detail": "I made training examples that kept what a friend saw separate from what they’d heard secondhand.",
             "postSlug": "malssi-ai-conversation-recovery-en",
             "postLanguage": "en"
           },
           {
             "status": "School project",
-            "title": "A site for our school’s CTF",
+            "title": "Why our school CTF site tracks the latest score and completion separately",
             "detail": "I built the challenge and admin pages and deployed the site for the competition.",
             "postSlug": "ctf-platform-auth-submission-operations-en",
             "postLanguage": "en"
           },
           {
             "status": "Home lab",
-            "title": "Notes from my home server",
+            "title": "Ten VMs on my Proxmox home server, from NAS storage to Minecraft",
             "detail": "How I connected the VMs and NAS, and how I reach them when I’m away.",
             "postSlug": "homelab-things-i-built-en",
             "postLanguage": "en"
@@ -145,25 +145,25 @@
     "activity": [
       {
         "status": "새 글",
-        "title": "42경산에서 처음 배운 C",
+        "title": "42경산 라피신에서 C를 배우며 알고리즘에 재미를 붙였다",
         "detail": "C를 배우면서 코드를 읽는 법이 달라졌어요. 그때 들인 습관은 지금도 오류가 날 때 써요.",
         "postSlug": "42-gyeongsan-piscine-first-c"
       },
       {
         "status": "대회 프로젝트",
-        "title": "HOP에서 만든 말씨",
+        "title": "HOP 대회에 씨앗 팀으로 참가해 만든 말씨",
         "detail": "친구가 직접 본 일과 전해 들은 말을 구별해 가며 모델의 학습 자료를 만들었어요.",
         "postSlug": "malssi-ai-conversation-recovery"
       },
       {
         "status": "만들어 본 것",
-        "title": "CTF 대회 사이트 만들기",
+        "title": "학교 CTF 사이트가 마지막 제출 점수와 완주 기록을 따로 저장하는 이유",
         "detail": "참가자 화면과 관리자 페이지를 만들고, 대회 서버에 직접 올렸어요.",
         "postSlug": "ctf-platform-auth-submission-operations"
       },
       {
         "status": "적어 둔 것",
-        "title": "홈서버 기록 모으기",
+        "title": "Proxmox 홈서버의 VM 열 대, NAS부터 마인크래프트까지",
         "detail": "VM과 NAS를 어떻게 연결했는지, 집 밖에서는 어떻게 접속하는지 적어 뒀어요.",
         "postSlug": "homelab-things-i-built"
       }
@@ -238,7 +238,7 @@
   "posts": [
     {
       "slug": "development-server-journal",
-      "title": "집에서 돌려 보고, 학교에서 만들어 보고",
+      "title": "집 PC를 켜는 웹 버튼부터 학교 CTF 사이트와 말씨까지",
       "date": "2026-11-26",
       "description": "AI로 만든 프로그램을 집에 올려 쓰고, 학교 대회에선 점수판도 만들었어요. 요즘 공부하면서 손이 많이 갔던 일들이에요.",
       "tags": [
@@ -260,7 +260,7 @@
     },
     {
       "slug": "malssi-ai-conversation-recovery",
-      "title": "‘힘내’ 다음에 뭐라고 쓸까? 말씨를 만들며",
+      "title": "HOP 대회에 씨앗 팀으로 참가해 만든 말씨",
       "date": "2026-11-26",
       "description": "HOP Biohealth AI Challenge에 출품한 말씨 이야기예요. 저는 전체 기획과 모델을 맡아 학습 데이터를 만들고, 어떤 작업을 동시에 돌릴지 정했어요.",
       "tags": [
@@ -284,7 +284,7 @@
     },
     {
       "slug": "ctf-platform-auth-submission-operations",
-      "title": "점수는 2개인데 대회는 다 풀었다고요?",
+      "title": "학교 CTF 사이트가 마지막 제출 점수와 완주 기록을 따로 저장하는 이유",
       "date": "2026-11-26",
       "description": "학교 CTF 대회용 사이트에서 마지막 점수와 첫 완료를 따로 저장한 이유가 있어요.",
       "tags": [
@@ -306,7 +306,7 @@
     },
     {
       "slug": "n8n-automation-vm",
-      "title": "n8n을 다시 켠 날, 안쪽에서만 SSH가 답했어요",
+      "title": "n8n VM을 다시 켰지만 SSH 로그인이 안 됐던 날",
       "date": "2026-10-23",
       "description": "워크플로의 마지막 실행 결과를 보려면 n8n에 들어가야 했어요. 10월 23일에 받은 답은 SSH 서버가 돌려준 키 인증 실패였어요.",
       "tags": [
@@ -330,7 +330,7 @@
     },
     {
       "slug": "wol-power-portal",
-      "title": "다음 한 번만 Ubuntu로 부팅하는 버튼",
+      "title": "WOL 전원 포털에 Ubuntu로 한 번만 부팅하는 버튼 만들기",
       "date": "2026-10-23",
       "description": "집에 있는 듀얼 부팅 PC의 기본 재부팅은 Windows예요. Ubuntu 버튼을 따로 만들면서, 버튼을 누른 뒤 언제까지 취소할 수 있을지도 정했어요.",
       "tags": [
@@ -355,7 +355,7 @@
     },
     {
       "slug": "atm10-mincrafty-server",
-      "title": "마인크래프트 서버를 다시 열려면 어떤 팩이 필요할까",
+      "title": "마인크래프트 ATM10 서버를 다시 열려면 어떤 서버팩과 Java가 필요할까?",
       "date": "2026-10-22",
       "description": "집에서 돌린 모드팩은 All the Mods 10이었어요. 관리 패널 주소는 남겼는데, 같이 썼던 서버팩의 정확한 버전은 적어 두지 않았어요.",
       "tags": [
@@ -380,7 +380,7 @@
     },
     {
       "slug": "hermes-development-vm",
-      "title": "Discord에서 2+2를 보내고 4를 받기까지",
+      "title": "Discord 봇이 Codex의 답을 채팅창에 보내기까지",
       "date": "2026-10-22",
       "description": "제가 만든 브리지는 봇 여섯 개를 온라인으로 띄우고도 평범한 채팅 한 줄을 놓쳤어요. 메시지를 다시 읽게 하고, 답변이 돌아오는 채널도 바꿨어요.",
       "tags": [
@@ -404,7 +404,7 @@
     },
     {
       "slug": "home-assistant-vm",
-      "title": "Home Assistant에 설치해 둔 것들",
+      "title": "Home Assistant VM에 설치한 Matter와 원격 접속 도구",
       "date": "2026-10-22",
       "description": "Core와 Supervisor, Matter까지 올려 둔 집의 홈 자동화 VM이에요. 10월에 다시 봤을 때 VM은 꺼져 있었고 32G 부팅 디스크가 남아 있었어요.",
       "tags": [
@@ -427,7 +427,7 @@
     },
     {
       "slug": "homelab-things-i-built",
-      "title": "집 서버에 VM이 열 대나 있는 까닭",
+      "title": "Proxmox 홈서버의 VM 열 대, NAS부터 마인크래프트까지",
       "date": "2026-10-22",
       "description": "사진을 보관하는 NAS, PC를 깨우는 웹 페이지, 마인크래프트를 돌린 자리까지. 열 대 중 네 대가 켜져 있던 날의 목록에서 제 홈서버를 소개해요.",
       "tags": [
@@ -451,7 +451,7 @@
     },
     {
       "slug": "immich-truenas-photos",
-      "title": "Immich 사진 폴더만 복사하면 빠지는 것",
+      "title": "Immich 사진을 옮길 때 PostgreSQL도 챙겨야 하는 이유",
       "date": "2026-10-22",
       "description": "사진 원본은 4TB 디스크 두 장에 같은 내용으로 남아요. 나중에 보관함을 옮긴다면 그 옆에 있는 PostgreSQL 볼륨도 찾아야 해요.",
       "tags": [
@@ -475,7 +475,7 @@
     },
     {
       "slug": "mincrafty-game-panel",
-      "title": "꺼져 있던 MinCrafty VM에 남은 두 가지 기록",
+      "title": "MinCrafty 관리 화면이 쓰는 8443번 포트와 게임 VM 설정",
       "date": "2026-10-22",
       "description": "게임을 관리할 때는 8443번 포트가 대시보드로 연결됐어요. 나중에 VM이 멈춰 있을 때도 그 응답과 부팅 설정을 따로 읽을 수 있었어요.",
       "tags": [
@@ -498,7 +498,7 @@
     },
     {
       "slug": "netdata-truenas-monitoring",
-      "title": "NAS 안에서 Netdata에 버전을 물어봤어요",
+      "title": "TrueNAS에 설치한 Netdata의 버전과 수집 설정",
       "date": "2026-10-22",
       "description": "앱 목록엔 버전이 두 개 보여요. Netdata가 직접 돌려준 번호를 따라가면 어떤 프로그램에, 어느 컴퓨터 안에서 접속했는지 알 수 있어요.",
       "tags": [
@@ -522,7 +522,7 @@
     },
     {
       "slug": "nextcloud-truenas-files",
-      "title": "Nextcloud의 파일은 2TB 디스크 한 장에 있어요",
+      "title": "Nextcloud가 사용자 파일과 앱, 데이터베이스를 저장하는 곳",
       "date": "2026-10-22",
       "description": "같은 NAS에 미러도 있지만 사용자 파일은 별도의 단일 디스크로 가요. 웹에서 확인한 설치 상태와 저장 경로 세 곳을 함께 적어 뒀어요.",
       "tags": [
@@ -546,7 +546,7 @@
     },
     {
       "slug": "postgresql-data-services-vm",
-      "title": "Proxmox에서 보인 것과 PostgreSQL에 물어보지 못한 것",
+      "title": "PostgreSQL과 데이터 처리 프로그램 네 개를 함께 올린 VM",
       "date": "2026-10-22",
       "description": "예전 기록에는 PostgreSQL과 처리 프로그램 네 개가 있었어요. 10월 22일에 다시 보니 VM은 켜져 있었지만 게스트 에이전트에서 답이 오지 않았어요.",
       "tags": [
@@ -570,7 +570,7 @@
     },
     {
       "slug": "proxmox-vm-cpu-memory",
-      "title": "홈서버 VM 네 대에 배정된 42GiB는 어디로 갈까",
+      "title": "Proxmox VM 열 대에 나눠 준 CPU와 메모리",
       "date": "2026-10-22",
       "description": "10월에 켜져 있던 VM들의 메모리만 더해 봤어요. NAS 한 대가 24GiB였고, 코어를 가장 많이 준 Linux Mint는 그날 꺼져 있었어요.",
       "tags": [
@@ -595,7 +595,7 @@
     },
     {
       "slug": "proxmox-vm-disks",
-      "title": "Home Assistant만 다른 디스크에서 부팅해요",
+      "title": "Proxmox VM의 부팅 디스크와 백업에서 제외한 NAS 디스크",
       "date": "2026-10-22",
       "description": "홈서버 VM 열 대의 디스크를 나란히 놓고 보니, SCSI 컨트롤러가 있는 Home Assistant도 운영체제는 SATA에 두고 있었어요.",
       "tags": [
@@ -620,7 +620,7 @@
     },
     {
       "slug": "proxmox-vm-network-cloud-init",
-      "title": "꺼져 있는 n8n에도 IP 주소는 적혀 있었어요",
+      "title": "Proxmox VM에서 Cloud-Init으로 고정 IP와 DHCP 설정하기",
       "date": "2026-10-22",
       "description": "n8n과 개발용 VM은 같은 브리지를 써요. 한쪽은 주소와 게이트웨이를 적어 뒀고, 다른 쪽은 DHCP 한 줄이면 됐어요.",
       "tags": [
@@ -645,7 +645,7 @@
     },
     {
       "slug": "proxmox-vm-startup-order",
-      "title": "MinCrafty의 80번은 언제 쓰일까",
+      "title": "Proxmox의 VM 시작 순서와 MinCrafty가 자동으로 켜지지 않는 이유",
       "date": "2026-10-22",
       "description": "게임 서버의 시작 순서는 80이에요. 그런데 호스트와 같이 켜지도록 설정한 VM만 추리면 목록은 70번 n8n에서 끝나요.",
       "tags": [
@@ -670,7 +670,7 @@
     },
     {
       "slug": "tailscale-ssh-homelab",
-      "title": "5월에 남겨 둔 SSH로 10월에 다시 들어가 봤어요",
+      "title": "Tailscale로 집에 있는 개발 VM에 SSH 접속하는 두 경로",
       "date": "2026-10-22",
       "description": "Hermes를 정리하고 몇 달 뒤, 같은 개발용 VM에 접속했어요. SSH와 Tailscale은 살아 있었고 Hermes 명령은 경로를 돌려주지 않았어요.",
       "tags": [
@@ -694,7 +694,7 @@
     },
     {
       "slug": "ubuntu-vm-template",
-      "title": "10G짜리 Ubuntu는 복제할 때까지 꺼져 있어요",
+      "title": "Ubuntu 24.04 VM 템플릿의 10G 디스크와 Cloud-Init 설정",
       "date": "2026-10-22",
       "description": "옆에 있는 개발용 VM은 디스크가 80G예요. 두 VM에 같은 Cloud-Init 장치가 달려 있지만, 설정에서 알아낼 수 있는 건 거기까지였어요.",
       "tags": [
@@ -718,7 +718,7 @@
     },
     {
       "slug": "proxmox-truenas-setup",
-      "title": "TrueNAS 백업 세 개가 있던 곳",
+      "title": "TrueNAS VM 백업이 저장되는 SMB 공유와 물리 디스크",
       "date": "2026-10-18",
       "description": "일요일 새벽 백업의 목적지와 평소에 쓰는 공유 폴더. 이름도 권한도 다르지만 두 경로는 같은 4TB 디스크에 닿아요.",
       "tags": [
@@ -743,7 +743,7 @@
     },
     {
       "slug": "42-gyeongsan-piscine-first-c",
-      "title": "열아홉에 프로그래밍을 배울 곳을 찾다가",
+      "title": "42경산 라피신에서 C를 배우며 알고리즘에 재미를 붙였다",
       "date": "2026-12-02",
       "description": "라피신에서 C를 처음 배웠어요. 그때 익힌 것 중 요즘도 써먹는 건, 오류가 나면 원인을 먼저 짐작해 보는 습관이에요.",
       "tags": [
@@ -766,7 +766,7 @@
     },
     {
       "slug": "development-server-journal-en",
-      "title": "Things I’ve built at home and at school",
+      "title": "A web button for my home PC, a school CTF site, and Malssi",
       "date": "2026-11-26",
       "description": "A power button I use when I’m away, a scoreboard for a school competition, and a model that helps a friend find a first line.",
       "tags": [
@@ -788,7 +788,7 @@
     },
     {
       "slug": "malssi-ai-conversation-recovery-en",
-      "title": "What do you say after “hang in there”? Making Malssi",
+      "title": "Building Malssi with Team Ssiat for the HOP Biohealth AI Challenge",
       "date": "2026-11-26",
       "description": "I planned Malssi and worked on its model for the HOP Biohealth AI Challenge, from preparing the training data to deciding which tasks could run in parallel.",
       "tags": [
@@ -812,7 +812,7 @@
     },
     {
       "slug": "ctf-platform-auth-submission-operations-en",
-      "title": "How can you finish all eight challenges and still score two?",
+      "title": "Why our school CTF site tracks the latest score and completion separately",
       "date": "2026-11-26",
       "description": "On the site I built for my school’s CTF, a player’s latest score tells only part of the story.",
       "tags": [
@@ -834,7 +834,7 @@
     },
     {
       "slug": "n8n-automation-vm-en",
-      "title": "Waking up n8n and getting as far as SSH",
+      "title": "My n8n VM was back on. Why couldn’t I log in over SSH?",
       "date": "2026-10-23",
       "description": "Over Tailscale the VM timed out. At its internal address an SSH server answered. That was as close as I got to reading my workflow history on October 23.",
       "tags": [
@@ -858,7 +858,7 @@
     },
     {
       "slug": "wol-power-portal-en",
-      "title": "A restart button for just one boot into Ubuntu",
+      "title": "Building a one-time Ubuntu boot button for my Wake-on-LAN portal",
       "date": "2026-10-23",
       "description": "My dual-boot PC normally restarts into Windows. Giving Ubuntu its own button meant deciding exactly when it was still safe to cancel a request.",
       "tags": [
@@ -883,7 +883,7 @@
     },
     {
       "slug": "atm10-mincrafty-server-en",
-      "title": "Which pack did I use for my Minecraft server?",
+      "title": "Which server pack and Java version would I need to run ATM10 again?",
       "date": "2026-10-22",
       "description": "I kept the dashboard address for the All the Mods 10 server I ran at home. The exact release of the modpack was a detail I never wrote down.",
       "tags": [
@@ -908,7 +908,7 @@
     },
     {
       "slug": "hermes-development-vm-en",
-      "title": "What it took to get 4 back from a Discord bot",
+      "title": "Getting a Codex reply back into the right Discord channel",
       "date": "2026-10-22",
       "description": "Six bots were online and slash commands worked. Getting a plain chat message through my bridge meant fixing how it read messages and where it sent the answers.",
       "tags": [
@@ -932,7 +932,7 @@
     },
     {
       "slug": "home-assistant-vm-en",
-      "title": "What I actually set up in Home Assistant",
+      "title": "Setting up Matter and remote access on my Home Assistant VM",
       "date": "2026-10-22",
       "description": "I got as far as Core, Supervisor, Matter and remote access. When I revisited the VM in October, the guest was off and the installation was still on its 32G boot disk.",
       "tags": [
@@ -955,7 +955,7 @@
     },
     {
       "slug": "homelab-things-i-built-en",
-      "title": "Why there were ten VMs on my home server",
+      "title": "Ten VMs on my Proxmox home server, from NAS storage to Minecraft",
       "date": "2026-10-22",
       "description": "Four were running when I checked. Between those and the ones I’d switched off were my photo library, a power button for another PC and a Minecraft server.",
       "tags": [
@@ -979,7 +979,7 @@
     },
     {
       "slug": "immich-truenas-photos-en",
-      "title": "What stays behind if I copy my Immich photo folder?",
+      "title": "Why moving my Immich photo library means taking its database too",
       "date": "2026-10-22",
       "description": "I keep the photo files on two mirrored disks. To move the whole library, I’d also need the PostgreSQL volume that TrueNAS manages separately.",
       "tags": [
@@ -1003,7 +1003,7 @@
     },
     {
       "slug": "mincrafty-game-panel-en",
-      "title": "The dashboard redirect I kept from my MinCrafty VM",
+      "title": "The MinCrafty dashboard on port 8443 and the VM behind it",
       "date": "2026-10-22",
       "description": "My game VM was off when I checked it in October. An old response from port 8443 and the boot settings on its 80G disk told two different parts of the story.",
       "tags": [
@@ -1026,7 +1026,7 @@
     },
     {
       "slug": "netdata-truenas-monitoring-en",
-      "title": "The version Netdata sent back from inside my NAS",
+      "title": "Checking the Netdata version and collection settings on my TrueNAS VM",
       "date": "2026-10-22",
       "description": "TrueNAS showed two version numbers for Netdata. Only one matched the reply from port 19999, inside the VM where I’d installed it.",
       "tags": [
@@ -1050,7 +1050,7 @@
     },
     {
       "slug": "nextcloud-truenas-files-en",
-      "title": "My Nextcloud uploads go to a single 2 TB disk",
+      "title": "Where Nextcloud keeps my files, its app, and its database",
       "date": "2026-10-22",
       "description": "My NAS also has a mirror, but Nextcloud stores uploads on a single disk. The app and its database each have a volume of their own.",
       "tags": [
@@ -1074,7 +1074,7 @@
     },
     {
       "slug": "postgresql-data-services-vm-en",
-      "title": "What Proxmox could tell me about my PostgreSQL VM",
+      "title": "The VM I set up for PostgreSQL and four data services",
       "date": "2026-10-22",
       "description": "Proxmox showed a running VM on October 22. Its guest agent didn’t answer, so I couldn’t tell which of the five services were up.",
       "tags": [
@@ -1098,7 +1098,7 @@
     },
     {
       "slug": "proxmox-vm-cpu-memory-en",
-      "title": "Where the 42 GiB assigned to my running VMs went",
+      "title": "How I divided CPU cores and memory among ten Proxmox VMs",
       "date": "2026-10-22",
       "description": "Only four of my ten Proxmox guests were on that day. The NAS had more than half the memory I’d assigned to them, while my eight-core Linux Mint guest was off.",
       "tags": [
@@ -1123,7 +1123,7 @@
     },
     {
       "slug": "proxmox-vm-disks-en",
-      "title": "The one VM that boots from SATA",
+      "title": "Boot disks in Proxmox and the NAS drives I excluded from VM backups",
       "date": "2026-10-22",
       "description": "Home Assistant has a SCSI controller just like the other guests. Its 32G system disk turns up under a different slot.",
       "tags": [
@@ -1148,7 +1148,7 @@
     },
     {
       "slug": "proxmox-vm-network-cloud-init-en",
-      "title": "n8n was off. Its IP settings were still there.",
+      "title": "How my Proxmox VMs use Cloud-Init for static IPs and DHCP",
       "date": "2026-10-22",
       "description": "My n8n and development VMs share a bridge. One has an address and a gateway written out. The other just asks for DHCP.",
       "tags": [
@@ -1173,7 +1173,7 @@
     },
     {
       "slug": "proxmox-vm-startup-order-en",
-      "title": "Why Proxmox skips my game server at startup",
+      "title": "Why MinCrafty doesn’t start when my Proxmox host boots",
       "date": "2026-10-22",
       "description": "MinCrafty has a place in the startup order. When I checked which guests Proxmox would actually start at boot, the game server was missing.",
       "tags": [
@@ -1198,7 +1198,7 @@
     },
     {
       "slug": "tailscale-ssh-homelab-en",
-      "title": "The SSH connection I kept after cleaning up Hermes",
+      "title": "Two ways I reach my home development VM over SSH with Tailscale",
       "date": "2026-10-22",
       "description": "In October I could still log in over SSH. The Hermes command and gateway service I’d used in May were gone from that user’s setup.",
       "tags": [
@@ -1222,7 +1222,7 @@
     },
     {
       "slug": "ubuntu-vm-template-en",
-      "title": "The 10G Ubuntu guest waiting to be cloned",
+      "title": "The 10G disk and Cloud-Init settings in my Ubuntu 24.04 VM template",
       "date": "2026-10-22",
       "description": "My development VM has an 80G disk and the template has 10G. The two share a Cloud-Init slot, but that setting can’t tell me where a VM came from.",
       "tags": [
@@ -1246,7 +1246,7 @@
     },
     {
       "slug": "proxmox-truenas-setup-en",
-      "title": "Where I found three backups of my TrueNAS VM",
+      "title": "The SMB share and physical disks behind my TrueNAS VM backups",
       "date": "2026-10-18",
       "description": "The Sunday backup target has a different name and different permissions from my regular file share. Both paths end at the same pair of 4 TB disks.",
       "tags": [
@@ -1271,7 +1271,7 @@
     },
     {
       "slug": "42-gyeongsan-piscine-first-c-en",
-      "title": "Looking for a place to learn programming at nineteen",
+      "title": "How I got into algorithms while learning C at 42 Gyeongsan’s Piscine",
       "date": "2026-12-02",
       "description": "The Piscine was my first encounter with C. I still use a habit I picked up there whenever I have a bug to track down.",
       "tags": [

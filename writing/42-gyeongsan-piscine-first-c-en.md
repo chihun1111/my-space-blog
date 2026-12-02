@@ -1,4 +1,4 @@
-# Looking for a place to learn programming at nineteen
+# How I got into algorithms while learning C at 42 Gyeongsan’s Piscine
 
 The Piscine was my first encounter with C. I still use a habit I picked up there whenever I have a bug to track down.
 

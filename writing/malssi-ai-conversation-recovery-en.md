@@ -1,4 +1,4 @@
-# What do you say after “hang in there”? Making Malssi
+# Building Malssi with Team Ssiat for the HOP Biohealth AI Challenge
 
 I planned Malssi and worked on its model for the HOP Biohealth AI Challenge, from preparing the training data to deciding which tasks could run in parallel.
 

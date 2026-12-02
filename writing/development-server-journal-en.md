@@ -1,4 +1,4 @@
-# Things I’ve built at home and at school
+# A web button for my home PC, a school CTF site, and Malssi
 
 A power button I use when I’m away, a scoreboard for a school competition, and a model that helps a friend find a first line.
 

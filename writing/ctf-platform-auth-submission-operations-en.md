@@ -1,4 +1,4 @@
-# How can you finish all eight challenges and still score two?
+# Why our school CTF site tracks the latest score and completion separately
 
 On the site I built for my school’s CTF, a player’s latest score tells only part of the story.
 
