@@ -6,9 +6,9 @@ I’m a computer science student.
 
 Last updated: 2026-12-02
 
-I run a game server at home and use my own server to try out programs I build with AI. I got interested in algorithms at 42 Gyeongsan, where I first learned C.
+I first learned C during the Piscine at 42 Gyeongsan. That’s where I got interested in algorithms. These days I build programs with AI and run them on my own server. When something breaks, I make a guess about the cause and follow the code to check it.
 
-[Learning C at 42 Gyeongsan](./42-gyeongsan-piscine-first-c-en.md) · [Building Malssi with Team Ssiat](./malssi-ai-conversation-recovery-en.md)
+[Learning C at 42 Gyeongsan](./42-gyeongsan-piscine-first-c-en.md) · [Malssi, the project I worked on for HOP](./malssi-ai-conversation-recovery-en.md)
 
 <details>
 <summary>Notes along the way</summary>
@@ -19,7 +19,7 @@ I separated question selection from card generation and added a check to keep ol
 
 ### 2026-11 · COSS Council Chair’s Award for Malssi
 
-We entered the HOP Biohealth AI Challenge as Team Ssiat.
+Malssi was entered in the HOP Biohealth AI Challenge championship in Gwangju.
 
 ### 2026-10 · Documenting my home server
 

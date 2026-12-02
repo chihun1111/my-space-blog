@@ -2,7 +2,7 @@
 
 [블로그](https://chihun1111.github.io/my-space-blog/) · [English](https://chihun1111.github.io/my-space-blog/index-en.html) · [소개](https://chihun1111.github.io/my-space-blog/about/) · [GitHub](https://github.com/chihun1111)
 
-개발하다가 배운 것, 홈서버를 만지면서 생긴 일을 적는 개인 블로그예요. 말씨에 참여한 이야기와 CTF 사이트를 만들어 본 과정, Proxmox·TrueNAS를 써 본 기록을 모아 뒀어요. 글과 소개는 한국어와 영어로 읽을 수 있어요. 글 위의 KO·EN 링크를 누르면 같은 글의 다른 언어판이 열려요.
+개발하다가 배운 것, 홈서버를 만지면서 생긴 일을 적는 개인 블로그예요. HOP에서 만든 말씨의 학습 데이터와 질문 설계, CTF 사이트를 만들어 본 과정, Proxmox·TrueNAS를 써 본 기록을 모아 뒀어요. 글과 소개는 한국어와 영어로 읽을 수 있어요. 글 위의 KO·EN 링크를 누르면 같은 글의 다른 언어판이 열려요.
 
 ## 글의 말투
 
@@ -12,7 +12,7 @@
 - 앞에서 누가 무엇을 했는지 알 수 있으면 주어와 목적어를 다시 쓰지 않아도 돼요. 표에 이미 적은 값도 본문에서 전부 되풀이하기보다, 왜 그 값이 중요한지 짚어요.
 - 한 호흡에 이어지는 생각은 붙이고, 결과나 판단이 달라진 대목에서는 짧게 끊어요. 어순과 길이는 내용에 맞게 두고 말줄임표나 감탄을 일부러 넣지 않아요.
 - 영어판도 같은 경험을 1인칭으로 써요. 표 제목과 그림 설명은 영어로 풀고, 명령어·로그·측정값은 원문을 따라요.
-- 직접 겪은 일과 설명용 예를 구분해요. 당시 확인한 범위와 날짜, 명령어, 설정값, 원문 인용은 살려요.
+- 프로젝트 글은 실제 기능과 맡은 작업을 중심으로 써요. 개인의 생각이나 경험은 글쓴이가 직접 들려준 내용만 담고, 구현과 결과는 프로젝트 기록에서 확인한 범위로 적어요.
 
 ## 글과 소개를 수정하기
 
@@ -41,7 +41,7 @@
 | 분류 | 담는 내용 | 주소 |
 | --- | --- | --- |
 | 공부 기록 | 42경산 라피신에서 시작한 C와 알고리즘 공부 | [공부 기록](https://chihun1111.github.io/my-space-blog/categories/study/) |
-| 대회 참가 | HOP Biohealth AI Challenge의 말씨처럼 직접 참가한 대회 프로젝트 | [대회 참가 글](https://chihun1111.github.io/my-space-blog/categories/competitions/) |
+| 대회 프로젝트 | HOP Biohealth AI Challenge의 말씨처럼 직접 참가한 대회 프로젝트 | [대회 프로젝트 글](https://chihun1111.github.io/my-space-blog/categories/competitions/) |
 | 취미·홈서버 | 개인 서버, NAS 앱, 자동화, 개발 환경과 게임 서버 | [취미·홈서버 글](https://chihun1111.github.io/my-space-blog/categories/hobby/) |
 | 학교 프로젝트 | 교내 CTF 사이트처럼 학교 활동을 위해 만든 프로젝트 | [학교 프로젝트 글](https://chihun1111.github.io/my-space-blog/categories/school/) |
 | 블로그 안내 | 블로그에서 다루는 내용과 처음 읽을 글 안내 | [블로그 안내](https://chihun1111.github.io/my-space-blog/categories/notes/) |

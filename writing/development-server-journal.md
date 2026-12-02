@@ -1,21 +1,15 @@
-# 요즘 만들고 만지는 것들
+# AI로 만들어 보고, 집에 있는 서버에서 돌려 봐요
 
-42경산에서 처음 배운 C, 학교 대회에 쓴 사이트, 집에서 돌리는 서버 이야기예요.
+집에서 쓰는 프로그램과 대회에서 만든 말씨, 학교 CTF 사이트 이야기를 모았어요.
 
 작성일: 2026-11-26
 
-C를 처음 배운 곳은 42경산 라피신이에요. 그때부터 오류가 나면 원인을 먼저 짐작해 보는 버릇이 생겼어요. [42경산에서 처음 배운 C](./42-gyeongsan-piscine-first-c.md)
+컴퓨터공학을 전공하고 있어요. 요즘은 AI로 프로그램을 만들고 집에 있는 서버에 올려 써 봐요. 밖에서 PC를 켤 때 쓰는 웹페이지도 만들었어요. Proxmox에는 NAS와 게임 서버를 올려 뒀고요. [전원 버튼 대신 쓰는 웹페이지](https://chihun1111.github.io/my-space-blog/posts/wol-power-portal/) · [홈서버 구성](https://chihun1111.github.io/my-space-blog/posts/homelab-things-i-built/)
 
-## HOP 대회에서 만든 말씨
+서버를 쓰다 보면 작동하는지 직접 확인할 일이 생겨요. Discord 봇 여섯 개가 전부 온라인으로 표시되는데 채팅에는 하나도 답하지 않은 적이 있어요. 그때 확인한 내용과 개발용 VM에 SSH로 접속한 기록을 각각 남겼어요. [Discord 봇이 답하지 않았던 날](https://chihun1111.github.io/my-space-blog/posts/hermes-development-vm/) · [Tailscale로 개발용 VM에 접속한 기록](https://chihun1111.github.io/my-space-blog/posts/tailscale-ssh-homelab/)
 
-힘든 친구에게 연락하고 싶은데 “힘내” 다음에 쓸 말이 떠오르지 않을 때가 있어요. 씨앗 팀이 HOP 대회에서 만든 말씨는 그때 건넬 말을 생각해 보는 서비스예요. 저는 전체 기획과 모델을 맡았어요. [HOP 대회에서 말씨에 가장 공들인 부분](./malssi-ai-conversation-recovery.md)
+HOP 대회에서 만든 **말씨**는 힘들어하는 사람의 가족이나 친구가 상황을 설명하면 건넬 말과 해볼 행동을 제안하는 서비스예요. 저는 전체 기획과 모델을 맡았어요. 실제 상담 대화를 화자와 발화 순서에 맞춰 정리했고, 가족과 친구의 시점에서 가상 사례도 만들었어요. 모델 작업을 어떤 순서로 실행하고 어느 단계에서 병렬로 처리할지도 구성했어요. [말씨의 학습 자료와 질문을 다듬은 과정](./malssi-ai-conversation-recovery.md)
 
-## 학교 CTF 대회 사이트
+학교 CTF 대회에서는 참가자가 여덟 문제의 답을 제출하는 사이트를 만들었어요. 점수판에는 마지막으로 제출한 답의 점수가 뜨고, 여덟 개를 한 번에 맞힌 기록은 따로 남아요. [CTF 대회 사이트의 채점과 운영](./ctf-platform-auth-submission-operations.md)
 
-학교 보안 대회에서 참가자들이 문제를 풀고 정답을 낼 사이트를 만들었어요. 여덟 문제를 다 맞힌 사람이 나중에 정답 두 개만 다시 내면 화면에는 몇 개를 맞혔다고 보여 줘야 할까요? 저는 마지막 제출 점수와 대회를 끝낸 기록을 따로 남겼어요. [CTF 대회 사이트의 채점과 운영](./ctf-platform-auth-submission-operations.md)
-
-## 집에서 쓰는 서버
-
-집에서는 Proxmox에 NAS랑 게임 서버를 올려 뒀어요. 밖에서 PC를 켜고 싶어서 [전원 버튼 대신 쓰는 웹페이지](https://chihun1111.github.io/my-space-blog/posts/wol-power-portal/)도 만들었어요. 한 번은 Discord 봇 여섯 개가 전부 온라인인데 채팅에 답하는 봇은 하나도 없었어요. [왜 답이 없었는지](https://chihun1111.github.io/my-space-blog/posts/hermes-development-vm/)도 적어 뒀어요.
-
-[홈서버 구성](https://chihun1111.github.io/my-space-blog/posts/homelab-things-i-built/) · [집 밖에서 서버에 접속하는 방법](https://chihun1111.github.io/my-space-blog/posts/tailscale-ssh-homelab/) · [GitHub](https://github.com/chihun1111)
+처음 C를 배운 곳은 42경산 라피신이에요. 거기서 알고리즘에 흥미가 생겼고 지금도 공부하고 있어요. [42경산에서 처음 배운 C](./42-gyeongsan-piscine-first-c.md) · [GitHub](https://github.com/chihun1111)

@@ -1,44 +1,25 @@
-# Why my school’s CTF site tracks scores and completion separately
+# How my school’s CTF site scores eight challenges
 
-A player who solved all eight challenges can submit just two answers later. Their latest score drops to two, but they still finished the competition.
+The scoreboard shows the latest submission. The site also remembers whether a player has ever submitted all eight correct answers together.
 
 Published: 2026-11-26
 
-What should the scoreboard show if a player gets all eight challenges right, then submits just two correct answers? On the site I built for my school’s capture-the-flag competition, the score changes to two. The player is still marked as having completed the competition. That one number on the scoreboard meant keeping track of two different events.
+The site I built for my school’s capture-the-flag competition accepts partial submissions. Each challenge gives the player a string called a flag. The site scores the flags in the current submission. For example, if a player submits the first three correct flags and later submits only the other five, the scoreboard goes from three to five.
 
-## The latest score and the completion record
+Getting all eight right in one submission creates a completion record. If the player later submits just two correct flags, their latest score becomes two and the first finish stays on record. The admin page shows both.
 
-In a CTF, you solve a challenge to find a string called a *flag*, then submit it as your answer. I wanted people to be able to check their progress, so the site accepts partial submissions. It scores the latest submission and marks the competition complete when someone gets all eight right in one go.
+A single database transaction saves the submission summary, each challenge result and the audit record. A perfect score adds the completion record and a certificate token to the same transaction. A flag entered in several slots only earns credit once. [Submission handling](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/submissions/final-submit.service.ts)
 
-| Submission | Correct answers shown | Finish status |
-| --- | ---: | --- |
-| Only the correct flags for challenges 1–3 | 3 | Not yet |
-| Then only the correct flags for challenges 4–8 | 5 | Not yet |
-| All eight correct flags together | 8 | Finished |
-| Two correct flags after finishing | 2 | Still finished |
+A certificate token is valid for five minutes and can be used once. If two tabs request a certificate with the same token, only the request that first marks it used in the database succeeds. Submitting all eight correct flags again produces a fresh token. [Certificate token handling](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/submissions/clear-certificate-drizzle.store.ts)
 
-Three correct answers on one attempt and the other five on the next don’t count as completing the competition. Once a player has finished, though, a later submission shouldn’t undo it. The admin page shows the latest score and the completion record separately.
+## A flag belongs to one player and one challenge
 
-The submission summary, results for each challenge, and audit record are saved in one database transaction. A perfect submission also saves the completion record and its certificate token in that transaction. A write failure shouldn’t leave half a result behind. Entering the same flag in several slots only counts once. [Submission handling](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/submissions/final-submit.service.ts)
+Players solving the same challenge get different flags. When a challenge service requests a flag, the backend identifies the challenge from its service token and the player from their login session. It returns the flag for that pair. [Flag lookup](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/internal/internal-flag.service.ts)
 
-A certificate token is valid for five minutes and can be used once. Even if the player opens the page in two tabs, only the request that first marks the token as used in the database succeeds. Submitting all eight correct flags again gives them a fresh token. [Certificate token handling](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/submissions/clear-certificate-drizzle.store.ts)
+I used Next.js for the player interface and NestJS for the API. Docker Compose runs each of the eight challenges in its own container, with Nginx routing incoming requests. PostgreSQL and Redis are on the internal network. The challenge containers share a network and request the data they need from the backend without holding the production database password. [Compose configuration](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/infra/docker/docker-compose.yml)
 
-## Same challenge, different flags
+The online count on the admin page measures recent session activity. Login checks use valid sessions in PostgreSQL. The activity count comes from Redis, with a fallback to database records if the Redis count is unavailable. The two sources use different time windows, so the response includes the source and the number of minutes covered. [Presence calculation](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/presence/online-count.service.ts)
 
-When a challenge service requests a flag, the backend checks both its service token and the player’s login session. The token identifies the challenge, and the session identifies the player. Together they determine which flag comes back. [Flag lookup](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/internal/internal-flag.service.ts)
+The operations guide calls for checking login and submission after a restore. Reading encrypted data requires both the database backup and its key, and changing that key requires migrating the existing data. The default Nginx configuration uses HTTP while the session cookie has the `Secure` flag, so the guide covers the external HTTPS connection and the IP forwarded by the proxy. Rehearsals use a separate database because the checks can create test accounts, change permissions and reveal hints. [Operations guide](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/docs/operations.md)
 
-I built the frontend in Next.js and the API in NestJS. Docker Compose runs each of the eight challenges in its own container, with Nginx routing incoming requests. PostgreSQL and Redis sit on the internal network. The challenge containers share a network, but they don’t get the production database password. They ask the backend for the data they need. [Compose configuration](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/infra/docker/docker-compose.yml)
-
-## What the admin page means by “online”
-
-Login checks use sessions stored in PostgreSQL, where expired and logged-out sessions are excluded. The number shown on the dashboard answers a different question. It counts sessions with recent activity in Redis, falling back to database records when the Redis count is unavailable.
-
-The two sources use different time windows for “recent.” A bare number looks like a count of people watching the screen right now. I included the source and the length of the window in the response so it was clear what had been counted. [Presence calculation](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/apps/backend/src/presence/online-count.service.ts)
-
-## After deployment
-
-Writing the restart instructions brought up a question about recovery: what else would I need besides the database backup? Encrypted data still needs its key, and the existing data needs to be migrated when that key changes. On the network side, the default Nginx setup accepts HTTP while the session cookie has the `Secure` flag. The external HTTPS endpoint and the client IP forwarded by the proxy both matter.
-
-The operations guide calls for a separate rehearsal database. The checks create test accounts and can change admin permissions or reveal hints. After a restore, the guide calls for checking both login and flag submission. [Operations guide](https://github.com/chihun1111/CTF_KDU/blob/c042607b76563c51f99758901d120d92f2f6b8af/docs/operations.md)
-
-This was the state of the site on November 16, at commit `c042607`, after the first deployment. Before running multiple backend or challenge instances, I’d need to decide where to share the state currently held in memory. Finer network isolation between challenges, password resets, a key migration tool, and load testing for the expected turnout were still on the list.
+This was the implementation after the first deployment, at commit `c042607` on November 16, 2026. Open items at that point included sharing in-memory state across instances, isolating the challenge networks, password resets, a key migration tool and load testing for the expected number of players.

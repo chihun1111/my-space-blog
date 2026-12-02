@@ -1,21 +1,13 @@
 # Learning C at the 42 Gyeongsan Piscine
 
-Learning C got me interested in algorithms. It also changed the first thing I do when a program breaks.
+At nineteen I started looking for a place to learn programming. At 42 Gyeongsan I studied C for the first time and got interested in algorithms.
 
 Published: 2026-12-02
 
-At nineteen I knew I wanted to learn programming from the ground up once I was an adult, so I started looking for a place to do it. That search led me to 42 Gyeongsan and its Piscine.
+When I was nineteen I knew I wanted to learn the basics of programming once I reached adulthood. Looking for a place to study led me to 42 Gyeongsan. I joined its Piscine, which was my first experience with C.
 
-The Piscine is a selection course that takes place before the main program. You spend about four weeks solving problems in C and reviewing code with your peers. That was my first time writing C. [42 Gyeongsan’s guide to the Piscine](https://www.42gyeongsan.kr/ko/page.do?mnu_uid=268)
+The Piscine is a selection course before the main program. It lasts about four weeks and includes C exercises and peer code reviews. [42 Gyeongsan’s guide to the Piscine](https://www.42gyeongsan.kr/ko/page.do?mnu_uid=268)
 
-## My own code got easier to read
+I studied variables, memory and pointers. As I learned more about algorithms, the code I wrote got cleaner and easier to read. I enjoyed seeing that change in my own work, and I’ve kept studying algorithms since.
 
-Where in memory does this value live? What does this pointer point to right now? As I got more comfortable answering those questions, the code I wrote got a little cleaner. I could put it away, come back to it later, and still see what I’d meant to do.
-
-That’s when algorithms started to interest me. Two pieces of code might solve the same problem, yet one could be much easier to follow.
-
-## When something breaks, I start with a guess
-
-These days I use AI to build programs and run them on my server at home. When something goes wrong, I’m less interested in why the AI wrote a particular line than in where the program went wrong and what would explain it.
-
-I pick a place to start and follow the code to see if my guess holds up. If it does, I fix it. If it doesn’t, I look somewhere else. I picked that up at the Piscine, and I still enjoy tracking a bug down that way.
+I used to enjoy programming for the writing itself. These days I also use AI to build programs and run them on my own server. When something goes wrong, I form a guess about the cause, then check it against the code and work on a fix. That’s what I like about debugging. I get to test my own reasoning.

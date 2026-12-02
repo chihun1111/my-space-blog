@@ -6,9 +6,9 @@
 
 마지막 수정: 2026-12-02
 
-집에서는 게임 서버를 돌리고, AI로 만든 프로그램도 제 서버에 올려 써요. 42경산에서 C를 처음 배웠고, 그때 알고리즘에도 재미를 붙였어요.
+42경산 라피신에서 C를 처음 배웠고, 그때 알고리즘에도 흥미가 생겼어요. 요즘은 AI로 프로그램을 만들어 개인 서버에 올려 봐요. 오류가 나면 원인을 짐작해 보고, 코드를 따라가며 그 짐작이 맞는지 확인해요.
 
-[42경산에서 처음 배운 C](./42-gyeongsan-piscine-first-c.md) · [씨앗 팀과 나간 HOP 대회](./malssi-ai-conversation-recovery.md)
+[42경산에서 배운 C](./42-gyeongsan-piscine-first-c.md) · [HOP에서 만든 말씨](./malssi-ai-conversation-recovery.md)
 
 <details>
 <summary>그동안의 기록</summary>
@@ -19,7 +19,7 @@
 
 ### 2026-11 · 말씨로 COSS 협의회장상 수상
 
-HOP Biohealth AI Challenge에서 씨앗 팀으로 말씨를 출품했어요.
+광주에서 열린 HOP Biohealth AI Challenge 챔피언십에 출품한 프로젝트예요.
 
 ### 2026-10 · 집에서 돌리는 서버 정리
 
