@@ -1,48 +1,44 @@
-# Building Malssi with Team Ssiat for the HOP Biohealth AI Challenge
+# Building Malssi with Team Ssiat for the HOP competition
 
-I planned Malssi and worked on its models for HOP. These are some of the things I ran into while selecting counseling data, checking details the model had added, and working out which requests could run together.
+I planned Malssi and worked on its models to help friends and family find words to offer someone. Preparing the data and checking the model’s drafts took several rounds of revision.
 
 Published: 2026-11-26
 
-I entered the HOP Biohealth AI Challenge with Team Ssiat and a project called **Malssi**. I was responsible for the overall project plan and the models. Much of my work went into preparing the training data and arranging the model requests so some could run alongside each other.
+I entered the HOP Biohealth AI Challenge with Team Ssiat and a project called **Malssi**. I was responsible for the overall plan and the models. Much of my time went into preparing training data and arranging the work so that some model requests could run together.
 
-The competition started with identifying signs related to depression, addiction and anxiety in counseling conversations. With Malssi, I wanted to help the family member or friend alongside someone having a hard time. I kept thinking about opening a message, writing “hang in there,” and not knowing what to put next. I wanted people who had described their situation to leave with a sentence they could imagine saying themselves.
+The competition began with identifying signs related to depression, addiction and anxiety in counseling conversations. I wanted Malssi to help the friend or family member beside someone who was struggling. I kept thinking about opening a message, writing “hang in there,” and getting stuck on what to say next. After describing their situation, I wanted that person to have a sentence they could imagine saying themselves.
 
 ![Participants seated around tables beneath the HOP Biohealth AI Challenge championship banner](../assets/hop-2026/championship.jpg)
 
-## Choosing shorter examples left me with the beginnings of conversations
+## Working on the data and the models
 
-For the preliminaries, I organized real counseling transcripts by speaker and turn. An example gave the model the conversation so far and the counselor’s next reply to learn from. Selecting shorter examples left the data leaning toward the beginning of the sessions. When I went back over the selection, I checked how much of the later conversation remained. Length alone had missed that part.
+For the preliminaries, I arranged real counseling transcripts by speaker and turn. Each example gave the model the conversation so far and the counselor’s next reply to learn from. At first I mostly selected shorter examples, which left the data leaning toward the beginnings of sessions. I had to go back and check how much of the later conversation remained.
 
-The transcripts also left some questions open. What had a friend actually seen? What had they heard secondhand? How much help could they offer? I wrote separate fictional cases in which a friend or relative described the situation. Within each account, I distinguished observations from guesses and included details the writer corrected later.
+Some of the information Malssi needed wasn’t in those transcripts. A conversation with a counselor wouldn’t necessarily say what a friend had seen, what they had heard secondhand, or how much help they could offer. I made separate fictional cases from the perspective of friends and family members, keeping observations distinct from guesses and including details the writer later corrected.
 
-One case could produce several questions and result cards. Splitting those examples after generating them could put the same story in both training and validation. I split the cases first, then made the questions and cards for each set.
+Each case could produce several questions and result cards. If I generated them all before dividing the data, the same story could end up in both training and validation. I split the cases first and generated the questions and cards within each set.
 
-## One added word changed what the model was saying
+Reading model drafts beside the original accounts brought small changes in meaning into view. “They spend a lot of time alone” could turn into “They’re spending more and more time alone,” adding a change over time that the writer hadn’t described. I also checked for drafts that reversed who had contacted whom or turned something the writer was considering into a promise already made.
 
-I read the model’s drafts alongside the original accounts. “They spend a lot of time alone” could become “They’re spending more and more time alone.” The second version introduced a change over time that the writer hadn’t described. I also checked for drafts that reversed who had contacted whom, or turned something the writer was considering into a promise already made.
+To teach the review model to catch those changes, I paired a draft that followed the source with one that changed a single fact. Calling it wrong wouldn’t tell me what needed fixing, so the model had to identify the error location, what the draft said and what the original account said.
 
-To help the review model catch those changes, I made pairs of drafts. One followed the source, and the other changed a single fact. A judgment that the draft was wrong wouldn’t tell me where the problem was. The model had to identify the location, what the draft said and what the original account said.
+Equal numbers of examples didn’t give the decisions equal weight in training. The 31B review model had 240 correct drafts and 240 with errors, but the code averaged the loss over the tokens in each answer. An approval was short; a rejection needed more words to describe the error. Across the examples, the training weight on the approval decision token added up to about 3.8 times the weight on the rejection decision token.
 
-The 31B review model had 240 correct drafts and 240 with errors in its training data. Equal numbers didn’t mean equal weight in training, though. When I looked at the code, it averaged the loss over the tokens in each answer. An approval was short, while a rejection also had to describe the error. Added up across the examples, the weight on the decision token was about 3.8 times as high for approvals as for rejections. The next training run gave both decisions the same weight regardless of answer length. The data and training order changed too, so the run didn’t isolate the effect of the new weights.
+In the next run, I gave approval and rejection decisions the same weight regardless of answer length. I changed the data and training order too, so that run couldn’t isolate the effect of the weights. I gave both versions of the 31B model the same 360 error drafts, drawn from 20 fictional cases. The earlier model identified the error location, altered detail and original detail correctly in **4** cases; the revised one did so in **285**. The candidate still fell short of the overall evaluation criteria, and I kept the existing model in the app.
 
-The internal evaluation used 360 drafts with deliberate errors, drawn from 20 fictional cases. I ran the same drafts through both versions of the 31B model. The earlier version correctly identified the error location, the altered detail and the original detail in **4 of 360 drafts**. The revised version did so in **285**. Those were results from our internal evaluation of the altered drafts. The candidate still fell short of the overall evaluation criteria, so I kept using the existing model in the app.
+## Revising the questions and the screens for the finals
 
-## Revising the questions and the order of the model requests
-
-While preparing for the finals, I revised six questions using design notes informed by a counselor. Asking what help the other person wanted already assumed they wanted help. I changed the question to this.
+While preparing for the finals, I revised six questions using design notes informed by a counselor. Asking what help the other person wanted already assumed they wanted help. I changed it to this:
 
 > Have they said there’s anything they’d like you to do about this, or anything they’d like you to avoid?
 
-I added “so far” to questions about what the writer had done and “from now on” to questions about what they could do. If the opening account already explained their relationship, the app could skip that question. It could also skip questions whose answers wouldn’t affect the next piece of guidance. Anything we hadn’t asked stayed unknown.
+I used “so far” for things the writer had done and “from now on” for what they could do. If the opening account explained the relationship, the app could skip asking about it again. Questions whose answers wouldn’t affect the guidance could be skipped too. Information we hadn’t asked for stayed unknown.
 
-I worked on the order of the model requests too. Drafting the next question could begin while the model was still organizing the situation the writer had described. Review started after the drafts were ready. The test records for four fictional cases showed question generation beginning before the situation summary finished. That showed the app requests overlapping. I didn’t measure how much it changed the response time.
+For the model workflow, I let drafting the next question begin while the situation summary was still being written, with review starting once the drafts were ready. Tests using four fictional cases showed those requests overlapping. I didn’t measure the change in response time. Looking back, I think I could have handled the parallel model requests better; that part still feels unfinished to me.
 
-Looking back, I think I could have handled the parallel model requests better. That’s one part I’m still not satisfied with.
+At one point the model failed to produce a usable message, and the screen asked the writer to explain more. Their answers were already there, but the message made it look as if something was missing from their explanation. I changed that path to draft again using the answers we had, asking for more only when a new answer could change the guidance. If the writer edited an answer while waiting, the result based on the old answer wouldn’t be saved.
 
-At one point the model failed to write a usable message, but the screen asked the writer to explain their situation in more detail. Their answers were already there, yet the message made it look as though their explanation was missing something. I changed that path to try drafting again with the answers we had, asking another question only when its answer could change the guidance. If the writer edited an answer while waiting, the result based on the old answer wouldn’t get saved.
-
-On the results screen I put the message in one paragraph, ready to read and copy. Things to try sat beside expressions to avoid, and I kept a card for the person doing the helping to look after themselves too. I wanted the person who had explained their situation to be able to choose an opening line that felt right to them here.
+On the final screen, the suggested message sits in one paragraph, ready to read and copy. Things to try sit beside expressions to avoid, and I kept a card for the person doing the helping to look after themselves too. Having explained their situation, they could choose an opening line that felt right to them.
 
 That November, Malssi received the **COSS Council Chair’s Award** at the HOP championship at the Kimdaejung Convention Center in Gwangju.
 

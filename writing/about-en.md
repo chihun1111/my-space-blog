@@ -6,25 +6,25 @@ I’m a computer science student.
 
 Last updated: 2026-12-02
 
-I first learned C at 42 Gyeongsan’s Piscine. As I learned about variables, memory and pointers, I enjoyed seeing my code become easier to read. I’m still studying algorithms. When a program I’ve built with AI breaks on my home server, I try to work out why, then follow the code to check my reasoning.
+I first learned C at 42 Gyeongsan’s Piscine. Working with memory and pointers made my code easier to read, and I’ve kept studying the algorithms that interested me there. When something breaks, I try to explain it myself, then follow the code to see whether my guess holds up.
 
 <details>
 <summary>Notes along the way</summary>
 
 ### 2026-11 · Revising the questions and saved results in Malssi
 
-I separated question selection from card generation and added a check to keep old results from being saved after someone changed an answer.
+I kept results based on an old answer from being saved after an edit, and separated question selection from card generation.
 
 ### 2026-11 · COSS Council Chair’s Award for Malssi
 
-Malssi was entered in the HOP Biohealth AI Challenge championship in Gwangju.
+I entered the HOP Biohealth AI Challenge championship in Gwangju with Team Ssiat.
 
 ### 2026-10 · Documenting my home server
 
-I wrote down the Proxmox and TrueNAS setup, including the VMs, NAS apps, and remote connections.
+I went through the NAS and VMs at home and wrote down their disks, network settings and remote connections.
 
 ### 2026-10 · AI-generated voice detection competition
 
-My team received an award in a competition focused on detecting synthetic voices used in crime.
+My team received an award in a competition to detect synthetic voices used in crime.
 
 </details>
