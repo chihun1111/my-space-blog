@@ -1,15 +1,13 @@
-# AI로 만들어 보고, 집에 있는 서버에서 돌려 봐요
+# 집에서 돌려 보고, 학교에서 만들어 보고
 
-집 밖에서 PC를 켜는 버튼부터 HOP에서 만든 말씨까지, 직접 만들어 쓰거나 대회에 가져간 프로젝트들이에요.
+AI로 만든 프로그램을 집에 올려 쓰고, 학교 대회에선 점수판도 만들었어요. 요즘 공부하면서 손이 많이 갔던 일들이에요.
 
 작성일: 2026-11-26
 
-집 밖에서 PC를 켜야 할 때는 제가 만든 웹페이지에서 버튼을 눌러요. 컴퓨터공학을 전공하면서 요즘은 AI로 프로그램을 만들어 집에 있는 서버에 올려 보고 있어요. NAS와 게임 서버도 집에서 Proxmox로 돌려요. [전원 버튼 대신 쓰는 웹페이지](https://chihun1111.github.io/my-space-blog/posts/wol-power-portal/) · [홈서버 구성](https://chihun1111.github.io/my-space-blog/posts/homelab-things-i-built/)
+집 밖에서 제 PC를 켤 땐 웹페이지에 있는 전원 버튼을 눌러요. 밖에서도 켜고 싶어서 직접 만든 거예요. 집에 둔 서버에는 사진을 보관하는 NAS도 있고 마인크래프트를 돌리던 VM도 있어요. 요즘은 AI로 뭘 만들면 여기 올려서 직접 써 봐요. [집에서 돌리는 서버들](https://chihun1111.github.io/my-space-blog/posts/homelab-things-i-built/) · [PC에 달아 둔 웹 전원 버튼](https://chihun1111.github.io/my-space-blog/posts/wol-power-portal/)
 
-하루는 Discord 봇 여섯 개가 전부 온라인인데, 채팅에 답하는 봇이 하나도 없었어요. 그날 확인한 내용과 개발용 VM에 접속한 방법을 각각 적어 뒀어요. [Discord 봇이 답하지 않았던 날](https://chihun1111.github.io/my-space-blog/posts/hermes-development-vm/) · [Tailscale로 개발용 VM에 접속한 기록](https://chihun1111.github.io/my-space-blog/posts/tailscale-ssh-homelab/)
+올려 놓고 보니 화면에 뜨는 것만으로는 알기 어려운 일도 생겨요. 하루는 Discord 봇 여섯 개가 전부 온라인인데 채팅에 답하는 봇은 하나도 없었어요. 그날 어디까지 메시지가 갔는지 따라가 본 얘기를 따로 썼어요. [온라인인데 답이 없던 봇들](https://chihun1111.github.io/my-space-blog/posts/hermes-development-vm/)
 
-HOP에서는 **말씨**를 만들었어요. 친구에게 무슨 말을 건네야 할지 모를 때, 자기 상황을 적고 첫마디를 골라 볼 수 있는 서비스예요. 저는 기획과 모델을 맡았어요. [말씨의 학습 자료와 질문을 다듬은 과정](./malssi-ai-conversation-recovery.md)
+학교 CTF 대회에선 참가자들이 답을 낼 사이트를 맡았어요. 이미 다 푼 사람이 답을 두 개만 다시 내면 점수를 몇 개로 보여 줘야 할까요? 제가 만든 사이트에서는 두 개로 표시하고, 여덟 문제를 다 풀었다는 기록도 남겨요. [점수판에 두 숫자가 필요한 이유](./ctf-platform-auth-submission-operations.md)
 
-학교 CTF 대회에서는 정답을 내는 사이트를 만들었어요. 여덟 문제를 다 맞힌 사람이 나중에 정답 두 개만 다시 내면, 점수판에는 두 개가 떠요. 여덟 개를 한 번에 맞혔다는 기록은 따로 남아 있고요. [CTF 대회 사이트의 채점과 운영](./ctf-platform-auth-submission-operations.md)
-
-처음 C를 배운 곳은 42경산 라피신이에요. 거기서 재미를 붙인 알고리즘도 계속 공부하고 있어요. [42경산에서 처음 배운 C](./42-gyeongsan-piscine-first-c.md) · [GitHub](https://github.com/chihun1111)
+HOP에선 **말씨**라는 서비스를 만들었어요. 힘들어하는 사람 곁에서 뭘 해야 좋을지 모르는 가족이나 친구가 상황을 적으면, 상대에게 건넬 말을 받아볼 수 있어요. 저는 기획과 모델을 맡았고, 친구가 직접 본 일과 전해 들은 일을 구분하도록 학습 자료를 만들었어요.

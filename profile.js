@@ -30,7 +30,7 @@ function entryLinks(item, language, base, repository = false) {
   const postLabel = postLanguage === language ? t.article : postLanguage === 'ko' ? t.koreanArticle : t.englishArticle;
   const links = [
     post ? `<a href="${e(post)}" hreflang="${postLanguage}">${e(postLabel)} ${icon('arrow')}</a>` : '',
-    url ? externalLink(url, repository ? t.repository : t.detail) : '',
+    url ? externalLink(url, item.urlLabel || (repository ? t.repository : t.detail)) : '',
   ].filter(Boolean);
   return links.length ? `<div class="profile-entry-links">${links.join('')}</div>` : '';
 }

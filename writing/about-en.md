@@ -6,9 +6,7 @@ I’m a computer science student.
 
 Last updated: 2026-12-02
 
-I first learned C during the Piscine at 42 Gyeongsan. That’s where I got interested in algorithms. These days I build programs with AI and run them on my own server. When something breaks, I make a guess about the cause and follow the code to check it.
-
-[Learning C at 42 Gyeongsan](./42-gyeongsan-piscine-first-c-en.md) · [Malssi, the project I worked on for HOP](./malssi-ai-conversation-recovery-en.md)
+I first learned C at 42 Gyeongsan. I liked being able to read my own code more easily, and I got interested in algorithms there. These days I build programs with AI and try them on my own server. When one breaks, I like to take a guess at what went wrong and see if the code bears it out.
 
 <details>
 <summary>Notes along the way</summary>

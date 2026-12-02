@@ -1,13 +1,13 @@
-# Learning C at the 42 Gyeongsan Piscine
+# Looking for a place to learn programming at nineteen
 
-As I learned about memory, pointers and algorithms, my own C code got easier to read. That’s what kept me interested.
+The Piscine was my first encounter with C. I still use a habit I picked up there whenever I have a bug to track down.
 
 Published: 2026-12-02
 
-At nineteen I started looking for somewhere to learn the basics of programming once I came of age. That search led me to 42 Gyeongsan.
+When I was nineteen, I wanted to find somewhere to learn the basics of programming once I became an adult. That search led me to 42 Gyeongsan and a program called the Piscine.
 
-I first learned C there, in the Piscine. It’s the selection course before the main program. For about four weeks, participants solve exercises in C and read one another’s code. [42 Gyeongsan’s guide to the Piscine](https://www.42gyeongsan.kr/ko/page.do?mnu_uid=268)
+The Piscine is a selection period before the main program. You spend about four weeks working through C exercises and reading other students’ code together. It was my first time writing C. [42 Gyeongsan’s guide to the Piscine](https://www.42gyeongsan.kr/ko/page.do?mnu_uid=268)
 
-As I got to know variables, memory and pointers, my own code got cleaner. It was easier to read when I came back to it, too. That’s when I got interested in algorithms.
+Following a pointer helped me see where a value actually lived in memory. As I learned, my own code got easier to read. I liked coming back to something I’d written and being able to tell what I’d meant. That got me interested in algorithms, which I’m still studying.
 
-I used to enjoy programming for the writing itself. These days I build things with AI and run them on my home server. When something breaks, I start with a guess about why. Then I follow the code to see whether my guess holds up and fix the problem once I’ve found the cause. I’ve come to enjoy that part too.
+These days I build things with AI and try them on my home server. When something goes wrong, I take a guess at where it started and follow the code to that spot. Sometimes I find a bug I can fix right there. Sometimes that bit works fine, and I have to think again. I used to like programming for the writing itself. Now I enjoy finding out whether my guess holds up, too.
