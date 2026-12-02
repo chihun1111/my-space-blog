@@ -1,34 +1,46 @@
 # Building Malssi with Team Ssiat for the HOP Biohealth AI Challenge
 
-I planned Malssi and worked on its AI models for Team Ssiat’s HOP entry. From the training examples to the message someone might send a friend, I had to keep track of what the writer had seen and what they’d heard secondhand.
+I planned Malssi and worked on its models for HOP. These are some of the things I ran into while selecting counseling data, checking details the model had added, and working out which requests could run together.
 
 Published: 2026-11-26
 
-You open a chat with a friend who’s having a hard time, type “hang in there,” and get stuck. I kept coming back to that moment while working on **Malssi** for the HOP Biohealth AI Challenge. Our competition brief concerned signs of depression, addiction and anxiety in counseling conversations. I wanted to make something for the friend or relative wondering how to start that conversation. They could describe what had happened and get a few words to send and something they could try. On Team Ssiat, I was responsible for the overall project plan and the AI model.
+I entered the HOP Biohealth AI Challenge with Team Ssiat and a project called **Malssi**. I was responsible for the overall project plan and the models. Much of my work went into preparing the training data and arranging the model requests so some could run alongside each other.
+
+The competition started with identifying signs related to depression, addiction and anxiety in counseling conversations. With Malssi, I wanted to help the family member or friend alongside someone having a hard time. I kept thinking about opening a message, writing “hang in there,” and not knowing what to put next. I wanted people who had described their situation to leave with a sentence they could imagine saying themselves.
 
 ![Participants seated around tables beneath the HOP Biohealth AI Challenge championship banner](../assets/hop-2026/championship.jpg)
 
-In the preliminaries I put real counseling transcripts in speaking order. Each example gave the model the conversation up to a particular point and the counselor’s next reply to learn from. Picking the shortest examples first left me with a lot of beginnings. When I redid the selection, I checked how much of the later conversation made it in, too.
+## Choosing shorter examples left me with the beginnings of conversations
 
-Even a complete transcript couldn’t tell me which parts a friend had witnessed. I wrote a separate set of fictional accounts from the perspective of a friend or relative. Some details they’d seen for themselves, some they’d heard secondhand, and some were guesses they corrected later. Each account could supply several questions and cards. I split the accounts between training and validation first so a story the model had practiced on wouldn’t turn up again in its evaluation.
+For the preliminaries, I organized real counseling transcripts by speaker and turn. An example gave the model the conversation so far and the counselor’s next reply to learn from. Selecting shorter examples left the data leaning toward the beginning of the sessions. When I went back over the selection, I checked how much of the later conversation remained. Length alone had missed that part.
 
-## Had they actually asked for help?
+The transcripts also left some questions open. What had a friend actually seen? What had they heard secondhand? How much help could they offer? I wrote separate fictional cases in which a friend or relative described the situation. Within each account, I distinguished observations from guesses and included details the writer corrected later.
 
-For the finals I revisited six questions using design notes informed by a counselor. One asked what kind of help the other person wanted. All we knew at that point was that the writer was worried about them. Here’s the question I used.
+One case could produce several questions and result cards. Splitting those examples after generating them could put the same story in both training and validation. I split the cases first, then made the questions and cards for each set.
+
+## One added word changed what the model was saying
+
+When I compared the drafts with the original accounts, small changes stood out. “They spend a lot of time alone” could become “They’re spending more and more time alone.” The second version introduced a change over time that the writer hadn’t described. I also checked for drafts that reversed who had contacted whom, or turned something the writer was considering into a promise already made.
+
+To help the review model catch those changes, I made pairs of drafts. One followed the source, and the other changed a single fact. A judgment that the draft was wrong wouldn’t tell me where the problem was. The model had to identify the location, what the draft said and what the original account said.
+
+The internal evaluation used 360 drafts with deliberate errors, drawn from 20 fictional cases. Using the same inputs to compare two versions of a 31B model, the number that got all three parts right rose from **4** to **285 out of 360**. Those were results from our internal evaluation of the altered drafts. The candidate still fell short of the overall evaluation criteria, so I kept using the existing model in the app.
+
+## Revising the questions and the order of the model requests
+
+While preparing for the finals, I revised six questions using design notes informed by a counselor. Asking what help the other person wanted already assumed they wanted help. I changed the question to this.
 
 > Have they said there’s anything they’d like you to do about this, or anything they’d like you to avoid?
 
-I used “so far” for what the writer had already done and “from now on” for what they could offer. Someone who had opened with “my friend” could skip the question about their relationship. Anything we skipped stayed unknown.
+I added “so far” to questions about what the writer had done and “from now on” to questions about what they could do. If the opening account already explained their relationship, the app could skip that question. It could also skip questions whose answers wouldn’t affect the next piece of guidance. Anything we hadn’t asked stayed unknown.
 
-I also worked out which model requests could overlap. In a test with four fictional cases, the app started drafting the next question while the model was still organizing what the writer had reported. Review waited until all the drafts were ready. The test showed the requests overlapping. I didn’t measure a speedup in that run.
+I worked on the order of the model requests too. Drafting the next question could begin while the model was still organizing the situation the writer had described. Review started after the drafts were ready. The test records for four fictional cases showed question generation beginning before the situation summary finished. That showed the app requests overlapping. I didn’t measure how much it changed the response time.
 
-## A lot of time alone, or more time alone?
+At one point the model failed to write a usable message, but the screen asked the writer to explain their situation in more detail. Their answers were already there, yet the message made it look as though their explanation was missing something. I changed that path to try drafting again with the answers we had, asking another question only when its answer could change the guidance. If the writer edited an answer while waiting, the result based on the old answer wouldn’t get saved.
 
-If someone writes “They spend a lot of time alone” and the model changes it to “They’re spending more and more time alone,” the draft has introduced a claim about the past. Other drafts swapped who had contacted whom, or turned something the writer was considering into a promise they’d already made. I took 20 fictional cases and made pairs of drafts, keeping one faithful to the account and changing one fact in the other. That gave me 360 drafts with a deliberate error. I gave the same drafts to two versions of a 31B model. To count as correct, it had to identify where the error was, what the draft said and what the source actually said. The earlier version got all three right on **4 of 360 drafts**. The revised version did so on **285 of 360**. That was one measure in an internal test of deliberately altered drafts. The candidate fell short of the overall evaluation criteria, so I kept the existing model in the app.
+On the results screen I put the message in one paragraph, ready to read and copy. Things to try sat beside expressions to avoid, and I kept a card for the person doing the helping to look after themselves too. This was where the opening line I’d been thinking about throughout the data and question work finally appeared.
 
-On the results screen, the writer gets a paragraph they can copy into their own message. I put things to try beside words to avoid so the writer could read them together. I also kept a card for the person doing the helping, with a way to look after themselves. At one point a bad draft triggered a request for more detail from someone who had already explained the situation. I changed that path so the model tried again with the answers it had. The app asked another question only if the answer could change the guidance. If the writer edited an answer while waiting, I made sure the draft based on the old answer wouldn’t get saved.
-
-That November, Team Ssiat received the **COSS Council Chair’s Award** for Malssi at the HOP championship at the Kimdaejung Convention Center in Gwangju.
+That November, Malssi received the **COSS Council Chair’s Award** at the HOP championship at the Kimdaejung Convention Center in Gwangju.
 
 ![Teams holding their awards onstage at the 2026 CO-SHOW ceremony](../assets/hop-2026/ceremony.jpg)
 
