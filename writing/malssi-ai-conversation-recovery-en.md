@@ -38,6 +38,8 @@ I added “so far” to questions about what the writer had done and “from now
 
 I worked on the order of the model requests too. Drafting the next question could begin while the model was still organizing the situation the writer had described. Review started after the drafts were ready. The test records for four fictional cases showed question generation beginning before the situation summary finished. That showed the app requests overlapping. I didn’t measure how much it changed the response time.
 
+Looking back, I think I could have handled the parallel model requests better. That’s one part I’m still not satisfied with.
+
 At one point the model failed to write a usable message, but the screen asked the writer to explain their situation in more detail. Their answers were already there, yet the message made it look as though their explanation was missing something. I changed that path to try drafting again with the answers we had, asking another question only when its answer could change the guidance. If the writer edited an answer while waiting, the result based on the old answer wouldn’t get saved.
 
 On the results screen I put the message in one paragraph, ready to read and copy. Things to try sat beside expressions to avoid, and I kept a card for the person doing the helping to look after themselves too. I wanted the person who had explained their situation to be able to choose an opening line that felt right to them here.

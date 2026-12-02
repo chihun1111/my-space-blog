@@ -1,12 +1,12 @@
 # Why our school CTF site tracks the latest score and completion separately
 
-I built and deployed the site for our school CTF. Here’s how I scored eight challenges, counted active sessions on the admin dashboard, and documented the login and submission checks to run after a restore.
+I’ve deployed the player pages and admin dashboard for my school’s CTF site, and the project is still in progress. I explain how scoring and the online count work, plus the checks I documented for a restored site.
 
 Published: 2026-11-26
 
-For my school’s capture-the-flag competition, I built the player pages and the admin dashboard and deployed the site. For the scoreboard, I had to account for both the latest score and an earlier finish. Someone who’d solved all eight challenges could come back and submit just two correct answers. They had two right this time, but they’d already finished the competition. I wanted both of those things to be visible.
+I’m still working on a site for my school’s capture-the-flag competition. I’ve built and deployed the player pages and the admin dashboard. For the scoreboard, I had to consider a player getting all eight challenges right, then submitting just two correct answers. In that case, the site shows two for the latest submission and keeps a record of the first full solve.
 
-Each challenge gives the player a string called a flag. I wanted people to be able to check a few answers while they were still working. The site scores each submission on its own and records the first time all eight flags are correct in the same submission.
+Each challenge gives the player a string called a flag. I wanted people to be able to check a few answers while they were still working. The site scores each submission on its own and records the first time all eight flags are correct in the same submission. Here’s how that would look for one player submitting the answers below in order.
 
 | Submissions from one player, in order | Scoreboard | Completion record |
 | --- | --- | --- |

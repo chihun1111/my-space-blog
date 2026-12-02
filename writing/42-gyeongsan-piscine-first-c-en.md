@@ -1,6 +1,6 @@
 # How I got into algorithms while learning C at 42 Gyeongsan’s Piscine
 
-At nineteen I went looking for somewhere to learn programming from the ground up. The way I learned to follow a pointer at 42 Gyeongsan still comes in handy when something breaks on my server.
+I first learned C at 42 Gyeongsan’s Piscine. I wrote about tracing a memory error without AI and getting interested in algorithms.
 
 Published: 2026-12-02
 
@@ -9,6 +9,8 @@ At nineteen, I wanted to learn programming from the basics once I became an adul
 The Piscine is a four-week selection period before the main program. You work through exercises in C and read each other’s code. [42 Gyeongsan’s guide to the Piscine](https://www.42gyeongsan.kr/ko/page.do?mnu_uid=268)
 
 As I learned about variables, memory and pointers, my code gradually became clearer. Following where a value changed or where a pointer led helped me understand how the code ran.
+
+I remember an error when freeing memory I’d allocated with `malloc`. I worked through the code without AI to find the cause. Tracing it and fixing it myself was hard.
 
 I became interested in algorithms around then too. Learning an approach to a problem and using it in my own code made that code easier to read when I came back to it. I liked being able to see the effect of what I’d learned. I’m still studying algorithms.
 
