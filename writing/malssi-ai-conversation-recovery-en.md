@@ -24,6 +24,8 @@ I read the model’s drafts alongside the original accounts. “They spend a lot
 
 To help the review model catch those changes, I made pairs of drafts. One followed the source, and the other changed a single fact. A judgment that the draft was wrong wouldn’t tell me where the problem was. The model had to identify the location, what the draft said and what the original account said.
 
+The 31B review model had 240 correct drafts and 240 with errors in its training data. Equal numbers didn’t mean equal weight in training, though. When I looked at the code, it averaged the loss over the tokens in each answer. An approval was short, while a rejection also had to describe the error. Added up across the examples, the weight on the decision token was about 3.8 times as high for approvals as for rejections. The next training run gave both decisions the same weight regardless of answer length. The data and training order changed too, so the run didn’t isolate the effect of the new weights.
+
 The internal evaluation used 360 drafts with deliberate errors, drawn from 20 fictional cases. I ran the same drafts through both versions of the 31B model. The earlier version correctly identified the error location, the altered detail and the original detail in **4 of 360 drafts**. The revised version did so in **285**. Those were results from our internal evaluation of the altered drafts. The candidate still fell short of the overall evaluation criteria, so I kept using the existing model in the app.
 
 ## Revising the questions and the order of the model requests

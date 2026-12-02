@@ -4,7 +4,7 @@
 
 작성일: 2026-11-26
 
-요즘은 AI로 프로그램을 만들면 집에 있는 서버에 올려 직접 써 봐요. 밖에서도 PC를 켜고 싶어서 웹페이지에 전원 버튼을 만들었어요. Windows와 Ubuntu를 같이 설치한 PC에는 다음 한 번만 Ubuntu로 부팅하도록 요청하는 버튼도 뒀고요. 서버 쪽에는 사진을 보관하는 TrueNAS와 한동안 마인크래프트를 돌리던 VM도 있어요. [웹 전원 버튼을 만든 과정](https://chihun1111.github.io/my-space-blog/posts/wol-power-portal/) · [집에 있는 서버 구성](https://chihun1111.github.io/my-space-blog/posts/homelab-things-i-built/)
+요즘은 AI로 프로그램을 만들면 집에 있는 서버에 올려 직접 써 봐요. 밖에서도 PC를 켜고 싶어서 웹페이지에 전원 버튼을 만들었어요. 이 WOL 포털은 지금도 매일 써요. Windows와 Ubuntu를 같이 설치한 PC에는 다음 한 번만 Ubuntu로 부팅하도록 요청하는 버튼도 뒀고요. 서버 쪽에는 사진을 보관하는 TrueNAS와 한동안 마인크래프트를 돌리던 VM도 있어요. [웹 전원 버튼을 만든 과정](https://chihun1111.github.io/my-space-blog/posts/wol-power-portal/) · [집에 있는 서버 구성](https://chihun1111.github.io/my-space-blog/posts/homelab-things-i-built/)
 
 Discord 봇을 돌릴 때는 여섯 개가 모두 온라인인데 채팅창에 말을 걸어도 답이 하나도 안 왔거든요. 슬래시 명령은 받는데 일반 메시지를 처리하는 부분이 빠져 있었어요. 메시지를 받은 뒤에도 Codex가 쓴 답을 처음 말을 건 채널로 돌려보내기까지 몇 군데를 더 고쳤어요. Codex 호출을 고친 뒤 채팅창에 `2+2`를 입력했더니 `4`가 돌아왔어요. [Discord 봇이 답을 보내기까지](https://chihun1111.github.io/my-space-blog/posts/hermes-development-vm/) · [개발용 VM에 SSH로 들어가는 방법](https://chihun1111.github.io/my-space-blog/posts/tailscale-ssh-homelab/)
 
