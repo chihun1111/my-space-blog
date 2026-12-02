@@ -1,15 +1,15 @@
 # What I build and run on my home server
 
-A few projects from home and from competitions, including Malssi and the flag submission site for my school’s CTF.
+A web button for my PC, a school competition site, and the model and data behind Malssi.
 
 Published: 2026-11-26
 
-I’m a computer science student. These days I build programs with AI and try them on my home server. One project I use myself is a web page that lets me turn on my PC when I’m away. I also run a NAS and a game server on Proxmox. [My web power button](https://chihun1111.github.io/my-space-blog/posts/wol-power-portal-en/) · [My home server setup](https://chihun1111.github.io/my-space-blog/posts/homelab-things-i-built-en/)
+When I need to turn on my PC while I’m out, I open a web page I built and press a button. I’m a computer science student, and lately I’ve been building programs with AI and trying them out on my home server. My NAS and game server run there too, on Proxmox. [My web power button](https://chihun1111.github.io/my-space-blog/posts/wol-power-portal-en/) · [My home server setup](https://chihun1111.github.io/my-space-blog/posts/homelab-things-i-built-en/)
 
-Running the software gives me a chance to check what it actually does. All six of my Discord bots once showed as online, but none replied in chat. I wrote about what I checked that day, and about connecting to the development VM over SSH. [When the Discord bots didn’t reply](https://chihun1111.github.io/my-space-blog/posts/hermes-development-vm-en/) · [Connecting to the VM over Tailscale](https://chihun1111.github.io/my-space-blog/posts/tailscale-ssh-homelab-en/)
+Sometimes the server gives me something to write about. All six of my Discord bots once showed as online, and I couldn’t get a reply from a single one. There’s a post about what I checked that day, and another about how I get into the development VM over SSH. [When the Discord bots didn’t reply](https://chihun1111.github.io/my-space-blog/posts/hermes-development-vm-en/) · [Connecting to the VM over Tailscale](https://chihun1111.github.io/my-space-blog/posts/tailscale-ssh-homelab-en/)
 
-For the HOP competition I worked on **Malssi**, a service for the family and friends of someone going through a difficult time. They can describe the situation and get suggestions for what to say or do. I was responsible for the project plan and the model. I organized counseling transcripts by speaker and turn, created fictional cases from a friend’s or relative’s point of view, and worked out which model tasks had to run in order and which could run in parallel. [Preparing the data and questions for Malssi](./malssi-ai-conversation-recovery-en.md)
+My project for the HOP competition was **Malssi**. A friend or relative can describe what’s happening to someone they care about and get suggestions for what to say or do. I handled the overall plan and the model. As I put the counseling transcripts in order by speaker and turn, there was a gap in the material. It rarely told me what a friend had actually seen or heard. I wrote fictional cases from that perspective and worked out which steps in the model workflow could run in parallel. [Preparing the data and questions for Malssi](./malssi-ai-conversation-recovery-en.md)
 
-I also built the submission site for my school’s capture-the-flag competition. The scoreboard shows the latest submission, and the site keeps a separate record when a player gets all eight challenges right in one go. [How the scoring works](./ctf-platform-auth-submission-operations-en.md)
+For my school’s capture-the-flag competition, I built the site where players turned in their answers. Someone who got all eight right could submit just two correct answers later and see a score of two. The site keeps their original finish on record. [How the scoring works](./ctf-platform-auth-submission-operations-en.md)
 
-I first learned C at the Piscine at 42 Gyeongsan. That’s where I got interested in algorithms, which I’m still studying. [My first experience with C](./42-gyeongsan-piscine-first-c-en.md) · [GitHub](https://github.com/chihun1111)
+I learned C at the Piscine at 42 Gyeongsan. It got me interested in algorithms, and I’m still studying them. [My first experience with C](./42-gyeongsan-piscine-first-c-en.md) · [GitHub](https://github.com/chihun1111)

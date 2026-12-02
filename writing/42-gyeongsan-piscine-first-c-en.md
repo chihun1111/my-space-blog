@@ -1,13 +1,13 @@
 # Learning C at the 42 Gyeongsan Piscine
 
-At nineteen I started looking for a place to learn programming. At 42 Gyeongsan I studied C for the first time and got interested in algorithms.
+As I learned about memory, pointers and algorithms, my own C code got easier to read. That’s what kept me interested.
 
 Published: 2026-12-02
 
-When I was nineteen I knew I wanted to learn the basics of programming once I reached adulthood. Looking for a place to study led me to 42 Gyeongsan. I joined its Piscine, which was my first experience with C.
+At nineteen I started looking for somewhere to learn the basics of programming once I came of age. That search led me to 42 Gyeongsan.
 
-The Piscine is a selection course before the main program. It lasts about four weeks and includes C exercises and peer code reviews. [42 Gyeongsan’s guide to the Piscine](https://www.42gyeongsan.kr/ko/page.do?mnu_uid=268)
+I first learned C there, in the Piscine. It’s the selection course before the main program. For about four weeks, participants solve exercises in C and read one another’s code. [42 Gyeongsan’s guide to the Piscine](https://www.42gyeongsan.kr/ko/page.do?mnu_uid=268)
 
-I studied variables, memory and pointers. As I learned more about algorithms, the code I wrote got cleaner and easier to read. I enjoyed seeing that change in my own work, and I’ve kept studying algorithms since.
+As I got familiar with variables, memory and pointers, the code I wrote got cleaner. Learning more about algorithms made it easier to read, too. I liked seeing that in my own work, and I’ve kept studying algorithms since.
 
-I used to enjoy programming for the writing itself. These days I also use AI to build programs and run them on my own server. When something goes wrong, I form a guess about the cause, then check it against the code and work on a fix. That’s what I like about debugging. I get to test my own reasoning.
+I used to enjoy programming for the writing itself. These days I build things with AI and run them on my home server. When something breaks, I start with a guess about why. Then I follow the code to see whether my guess holds up and fix the problem once I’ve found the cause. I’ve come to enjoy that part too.
