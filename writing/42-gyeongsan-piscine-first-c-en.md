@@ -2,7 +2,7 @@
 
 At nineteen, I found 42 Gyeongsan while looking for somewhere to learn programming. Following a memory error without AI was hard; seeing my code become easier to read kept me interested.
 
-Published: 2026-12-02
+Record date: 2026-12-02
 
 At nineteen, I wanted to learn programming from the basics once I became an adult. My search led me to 42 Gyeongsan, where I joined the Piscine and encountered C for the first time.
 

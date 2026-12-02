@@ -145,7 +145,7 @@ function reviewBody(markdownText) {
   }).join('\n');
 }
 for (const post of reviewPosts) {
-  output.set(`writing/${post.slug}.md`, `# ${post.title}\n\n${post.description}\n\n${post.language === 'en' ? 'Published' : '작성일'}: ${post.date}\n\n${reviewBody(post.body)}`);
+  output.set(`writing/${post.slug}.md`, `# ${post.title}\n\n${post.description}\n\n${post.language === 'en' ? 'Record date' : '기록일'}: ${post.date}\n\n${reviewBody(post.body)}`);
 }
 
 const sitemapEntries = [];

@@ -2,7 +2,7 @@
 
 매일 쓰는 WOL 포털과 Immich부터, 답이 없던 Discord 봇과 대회 프로젝트까지. 만들고 직접 돌려 보며 남긴 이야기들이에요.
 
-작성일: 2026-11-26
+기록일: 2026-12-02
 
 집 PC의 전원을 켜는 WOL 포털과 NAS의 사진 앱 Immich는 매일 쓰고 있어요. 요즘은 AI로 프로그램을 만들면 집 서버에 올려 직접 써 보는데, WOL 포털로는 집 PC의 전원을 다룰 수 있어요. Windows와 Ubuntu를 함께 설치한 PC에는 [다음 한 번만 Ubuntu로 부팅하는 버튼](https://chihun1111.github.io/my-space-blog/posts/wol-power-portal/)도 달아 뒀고요.
 

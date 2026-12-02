@@ -2,7 +2,7 @@
 
 I use WOL and Immich every day. Alongside them are Discord bots I had to fix and competition projects I’ve been working on.
 
-Published: 2026-11-26
+Record date: 2026-12-02
 
 I use two things on my home server every day: the WOL portal for my PC and Immich, the photo app on my NAS. These days, when I build a program with AI, I put it on my home server and try it myself. The portal controls the power on my home PC. For the machine with both Windows and Ubuntu installed, I added a [button to select Ubuntu for just the next boot](https://chihun1111.github.io/my-space-blog/posts/wol-power-portal-en/).
 
