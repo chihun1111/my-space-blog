@@ -12,7 +12,7 @@ The competition began with identifying signs related to depression, addiction an
 
 ## Working on the data and the models
 
-For the preliminaries, I arranged real counseling transcripts by speaker and turn. Each example gave the model the conversation so far and the counselor’s next reply to learn from. At first I mostly selected shorter examples, which left the data leaning toward the beginnings of sessions. I had to go back and check how much of the later conversation remained.
+For the preliminaries, I arranged real counseling transcripts by speaker and turn. Each example gave the model the conversation so far and the counselor’s next reply to learn from. On October 16 I counted where those replies fell in a session. Of the 17,236 examples that fit within 4,096 tokens, just one had its target reply in the final quarter. The further a conversation went, the more earlier turns had to fit alongside the reply. I made another candidate set that allowed longer exchanges and selected from different parts of each session without trimming the earlier turns. Of its 2,365 examples, 496 had a reply from the final quarter.
 
 Some of the information Malssi needed wasn’t in those transcripts. A conversation with a counselor wouldn’t necessarily say what a friend had seen, what they had heard secondhand, or how much help they could offer. I made separate fictional cases from the perspective of friends and family members, keeping observations distinct from guesses and including details the writer later corrected.
 
@@ -24,7 +24,7 @@ To teach the review model to catch those changes, I paired a draft that followed
 
 Equal numbers of examples didn’t give the decisions equal weight in training. The 31B review model had 240 correct drafts and 240 with errors, but the code averaged the loss over the tokens in each answer. An approval was short; a rejection needed more words to describe the error. Across the examples, the training weight on the approval decision token added up to about 3.8 times the weight on the rejection decision token.
 
-In the next run, I gave approval and rejection decisions the same weight regardless of answer length. I changed the data and training order too, so that run couldn’t isolate the effect of the weights. I gave both versions of the 31B model the same 360 error drafts, drawn from 20 fictional cases. The earlier model identified the error location, altered detail and original detail correctly in **4** cases; the revised one did so in **285**. The candidate still fell short of the overall evaluation criteria, and I kept the existing model in the app.
+In the next run, I gave approval and rejection decisions the same weight regardless of answer length. I changed the data and training order too, so that run couldn’t isolate the effect of the weights. In an internal comparison completed on November 15, both versions of the 31B model saw the same 360 flawed drafts drawn from 20 fictional cases. The new model flagged 353 of them. A harder test was naming the error location, what the draft said and what the source actually said. On that measure the earlier model got **4** drafts right and the new one got **285**. The candidate still fell short of the overall criteria, so I didn’t replace the app’s model on the strength of this run.
 
 ## Revising the questions and the screens for the finals
 
@@ -34,7 +34,7 @@ While preparing for the finals, I revised six questions using design notes infor
 
 I used “so far” for things the writer had done and “from now on” for what they could do. If the opening account explained the relationship, the app could skip asking about it again. Questions whose answers wouldn’t affect the guidance could be skipped too. Information we hadn’t asked for stayed unknown.
 
-For the model workflow, I let drafting the next question begin while the situation summary was still being written, with review starting once the drafts were ready. Tests using four fictional cases showed those requests overlapping. I didn’t measure the change in response time. Looking back, I think I could have handled the parallel model requests better; that part still feels unfinished to me.
+In the version I tested on November 1, the app could request the next question while the situation summary was still being written, then wait for both drafts before starting the review. I ran four fictional cases through a 12B model on my Mac. In all four, the app sent the question request before the summary was finished. That showed the requests overlapped. The test didn’t measure whether the model computed both answers simultaneously or how much less time a person would spend waiting. Looking back, I think I could have handled the parallel model requests better; that part still feels unfinished to me.
 
 At one point the model failed to produce a usable message, and the screen asked the writer to explain more. Their answers were already there, but the message made it look as if something was missing from their explanation. I changed that path to draft again using the answers we had, asking for more only when a new answer could change the guidance. If the writer edited an answer while waiting, the result based on the old answer wouldn’t be saved.
 

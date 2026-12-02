@@ -4,13 +4,13 @@
 
 작성일: 2026-11-26
 
-집 PC의 전원을 켜는 WOL 포털과 NAS의 사진 앱 Immich는 매일 쓰고 있어요. 요즘은 AI로 프로그램을 만들면 집 서버에 올려 직접 써 보는데, WOL 포털도 밖에서 PC를 켜고 싶어서 만들었어요. Windows와 Ubuntu를 함께 설치한 PC에는 [다음 한 번만 Ubuntu로 부팅하는 버튼](https://chihun1111.github.io/my-space-blog/posts/wol-power-portal/)도 달아 뒀고요.
+집 PC의 전원을 켜는 WOL 포털과 NAS의 사진 앱 Immich는 매일 쓰고 있어요. 요즘은 AI로 프로그램을 만들면 집 서버에 올려 직접 써 보는데, WOL 포털로는 집 PC의 전원을 다룰 수 있어요. Windows와 Ubuntu를 함께 설치한 PC에는 [다음 한 번만 Ubuntu로 부팅하는 버튼](https://chihun1111.github.io/my-space-blog/posts/wol-power-portal/)도 달아 뒀고요.
 
 같은 [홈서버](https://chihun1111.github.io/my-space-blog/posts/homelab-things-i-built/)에서 사진은 TrueNAS가 보관하고, 한동안은 별도 VM에서 마인크래프트도 돌렸어요. 개발용 VM에는 [Tailscale을 통해 SSH로 접속](https://chihun1111.github.io/my-space-blog/posts/tailscale-ssh-homelab/)해요.
 
-서버에 올렸다고 바로 잘 돌아가는 건 아니었어요. [Discord 봇 여섯 개가 모두 온라인인데도 채팅에 답을 안 하는 일](https://chihun1111.github.io/my-space-blog/posts/hermes-development-vm/)이 있었거든요. 슬래시 명령은 받으면서 일반 메시지는 처리하지 못했고, 그 부분을 고친 뒤에도 Codex가 만든 답을 원래 채널로 보내기까지 몇 군데를 더 손봐야 했어요. Codex 호출을 수정한 뒤 `2+2`를 입력하자 채팅창에 `4`가 돌아왔어요.
+서버에 올렸다고 바로 잘 돌아가는 건 아니었어요. [Discord 봇 여섯 개가 모두 온라인인데도 채팅에 답을 안 하는 일](https://chihun1111.github.io/my-space-blog/posts/hermes-development-vm/)이 있었거든요. 슬래시 명령은 받으면서 일반 메시지는 처리하지 못했고, 그 부분을 고친 뒤에도 Codex가 만든 답을 원래 채널로 보내기까지 몇 군데를 더 손봐야 했어요. Codex 호출을 수정한 뒤에는 계산을 시키는 모의 요청에서 `4`가 돌아오는 것까지 확인했어요.
 
-학교 CTF 대회용 사이트도 만들고 있어요. 참가자 화면과 관리자 페이지를 구현해 서버에 올렸고, 아직 진행 중인 프로젝트예요. 점수판에서는 여덟 문제를 다 푼 사람이 나중에 정답 두 개만 다시 내는 경우를 생각해야 했어요. 이번에 맞힌 답은 두 개여도 이전 완주 기록은 남아야 하니까요. [CTF 사이트](./ctf-platform-auth-submission-operations.md)는 최근 제출 점수와 첫 완주를 따로 저장해서, 참가자가 중간중간 몇 개씩 답을 확인할 수 있게 했어요.
+학교 CTF 대회용 사이트도 만들고 있어요. 처음에는 한 번에 낸 답만 채점하고 첫 완주를 따로 남겼는데, 11월 30일에는 문제를 하나씩 풀 때마다 계정에 정답이 쌓이도록 바꿨어요. [CTF 사이트](./ctf-platform-auth-submission-operations.md)의 관리자 화면도 참가자와 제출·완료 기록을 나눠 볼 수 있게 손봤고요. 수정한 버전을 로컬에 올려 테스트 계정의 진행 상황과 여덟 문제 서비스의 상태를 확인했어요.
 
 HOP 대회에서는 씨앗 팀으로 **말씨**를 만들었어요. 힘든 친구에게 말을 걸고 싶은데 첫마디가 떠오르지 않는 가족이나 친구가 상황을 적으면, 건넬 말과 해볼 행동을 보여 주는 서비스예요. 저는 전체 기획과 모델을 맡았어요. 상담 대화만으로는 그 친구가 무엇을 직접 봤고 무엇을 전해 들었는지 알기 어려워, 그 입장에서 상황을 설명하는 가상 사례를 따로 만들었어요. 모델 작업을 어떤 순서로 실행하고 어느 부분을 병렬로 처리할지도 구성했고요.
 
